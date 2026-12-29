@@ -127,7 +127,7 @@
      neste aparelho e pode ser baixado/restaurado como JSON. */
   var CHAVES_BACKUP=["sedu-banco-resp","sedu-dias-concluidos","sedu-flashcards-progresso",
     "sedu-pomodoro-sessoes","sedu-pomodoro-estado","sedu-prefs","sedu-sessao",
-    "plano-sedu-horas","plano-sedu-prototipo","painel-sedu-trava","sedu-foco"];
+    "plano-sedu-horas","plano-sedu-prototipo","painel-sedu-trava","sedu-foco","sedu-recompensa-loop"];
   function chavesProgresso(){
     var achadas={};
     CHAVES_BACKUP.forEach(function(k){achadas[k]=true});
@@ -217,14 +217,15 @@
     el.onload=pronto||function(){};document.body.appendChild(el);
   }
   function carregarFoco(){
-    if(!window.SEDUFocoUI)carregar("assets/anti-procrastinacao.js?v=20261229-foco1");
+    if(!window.SEDUFocoUI)carregar("assets/anti-procrastinacao.js?v=20261229-recompensa1");
+    if(!window.SEDURecompensa)carregar("assets/recompensa-loop.js?v=20261229-recompensa1");
   }
   function carregarPomo(){
     if(window.PomoGlobal)carregarFoco();
-    else carregar("assets/pomodoro-global.js?v=20261229-foco1",carregarFoco);
+    else carregar("assets/pomodoro-global.js?v=20261229-recompensa1",carregarFoco);
   }
   if(window.SEDU&&window.SEDU.foco)carregarPomo();
-  else carregar("assets/sedu-core.js?v=20261229-foco1",carregarPomo);
+  else carregar("assets/sedu-core.js?v=20261229-recompensa1",carregarPomo);
   var foot=document.createElement("footer");
   foot.className="educa-footer";
   foot.innerHTML="Material original de estudo · questões estilo FCC · <a href=\""+base+"sessao.html\">sessão guiada</a> · <a href=\""+base+"painel.html\">painel</a> · progresso salvo neste aparelho, com backup JSON no botão 💾";
