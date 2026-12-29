@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulado Semana 1 — SEDU-ES Matemática</title>
+<style>
+  *{box-sizing:border-box}
+  body{font-family:Arial,Helvetica,sans-serif;margin:0;background:#eef5f0;color:#1a1a1a;line-height:1.55}
+  header{background:#1b7a43;color:#fff;padding:20px 16px;text-align:center}
+  header h1{margin:0 0 6px;font-size:24px}
+  header p{margin:0;opacity:.92}
+  main{max-width:820px;margin:0 auto;padding:16px}
+  .card{background:#fff;border-radius:12px;padding:18px;margin:16px 0;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+  #barra{position:sticky;top:0;background:#145c32;color:#fff;padding:10px 16px;display:none;justify-content:space-between;align-items:center;font-weight:bold;z-index:10}
+  button{background:#1b7a43;color:#fff;border:none;border-radius:10px;padding:16px 22px;font-size:18px;font-weight:bold;cursor:pointer;width:100%;margin:8px 0}
+  button:active{background:#145c32}
+  button.secundario{background:#fff;color:#1b7a43;border:2px solid #1b7a43}
+  .bloco{display:inline-block;background:#e3f2e8;color:#145c32;font-weight:bold;border-radius:999px;padding:2px 12px;font-size:13px;margin-bottom:8px}
+  .enunciado{font-size:18px;margin:6px 0 14px}
+  label.alt{display:block;border:2px solid #cfd8d2;border-radius:10px;padding:14px 14px 14px 48px;margin:10px 0;font-size:17px;cursor:pointer;position:relative;background:#fff}
+  label.alt input{position:absolute;left:14px;top:18px;width:22px;height:22px;accent-color:#1b7a43}
+  label.alt.marcada{border-color:#1b7a43;background:#eef7f1}
+  label.alt.certa{border-color:#1b7a43;background:#d9f0e0}
+  label.alt.errada{border-color:#c0392b;background:#fbe4e1}
+  .comentario{border-left:5px solid #1b7a43;background:#f4faf6;padding:10px 14px;border-radius:0 8px 8px 0;margin-top:12px;display:none}
+  .comentario.erro{border-left-color:#c0392b;background:#fdf3f2}
+  #resultado{display:none;text-align:center}
+  #placar{font-size:44px;font-weight:bold;color:#145c32;margin:8px 0}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:17px}
+  td,th{border-bottom:1px solid #dde5df;padding:10px 6px;text-align:left}
+  textarea{width:100%;min-height:130px;font-size:15px;border-radius:10px;border:1px solid #b9c8be;padding:10px}
+  .aviso{font-size:15px;color:#444}
+</style>
+</head>
+<body>
+<header>
+  <h1>🧪 Simulado — Semana 1</h1>
+  <p>Concurso SEDU-ES · Professor B Matemática · 30 questões · estilo FCC</p>
+</header>
+<div id="barra"><span id="progresso">0 de 30 respondidas</span><span id="cronometro">00:00</span></div>
+<main>
+  <section class="card" id="inicio">
+    <h2>Como fazer</h2>
+    <p>Matemática (18), Legislação — LDB (7) e Português — interpretação (5), cobrindo os temas da semana 1.</p>
+    <p>Faça <strong>cronometrado e sem consultar teoria</strong>, como se fosse prova. Tempo sugerido: até 60 minutos (na prova oficial são 60 questões em 4 horas; aqui, o ritmo de treino é mais puxado de propósito).</p>
+    <p class="aviso">Questão difícil? Marque a melhor alternativa e siga. Ao finalizar, você recebe o placar total, os acertos por bloco, o tempo usado e o gabarito comentado.</p>
+    <button id="btn-iniciar">▶ Iniciar simulado</button>
+  </section>
+  <section id="questoes"></section>
+  <section class="card" id="fim" style="display:none">
+    <button id="btn-finalizar">✔ Finalizar e ver resultado</button>
+  </section>
+  <section class="card" id="resultado">
+    <h2>Seu resultado</h2>
+    <div id="placar"></div>
+    <p id="tempo-usado"></p>
+    <table><thead><tr><th>Bloco</th><th>Acertos</th><th>%</th></tr></thead><tbody id="por-bloco"></tbody></table>
+    <p class="aviso">Agora anote os erros no caderno de erros (conteúdo, interpretação, conta ou tempo) e copie o resumo abaixo para o <strong>progresso.md</strong> — ou mande no chat.</p>
+    <textarea id="resumo" readonly></textarea>
+    <button id="btn-copiar">📋 Copiar resumo do resultado</button>
+    <button class="secundario" onclick="location.reload()">↻ Refazer simulado</button>
+  </section>
+</main>
+<script>
+const QUESTOES = [{"bloco": "Matemática", "enunciado": "Um professor quer organizar 48 lápis e 60 borrachas em kits iguais, com o maior número possível de kits, sem sobrar material. Quantos kits ele formará?", "alternativas": ["6", "8", "10", "12", "15"], "correta": 3, "comentario": "É o MDC(48,60)=12. Cada kit terá 4 lápis e 5 borrachas."}, {"bloco": "Matemática", "enunciado": "Dois ônibus partem juntos de um terminal. Um sai a cada 18 minutos e o outro a cada 24 minutos. Depois de quantos minutos eles partirão juntos novamente?", "alternativas": ["36", "48", "72", "96", "144"], "correta": 2, "comentario": "É o MMC(18,24)=72 minutos."}, {"bloco": "Matemática", "enunciado": "A decomposição em fatores primos de 360 é:", "alternativas": ["2³ · 3² · 5", "2² · 3³ · 5", "2⁴ · 3 · 5", "2³ · 3 · 5²", "2² · 3² · 5²"], "correta": 0, "comentario": "360 = 8·45 = 2³ · 3² · 5."}, {"bloco": "Matemática", "enunciado": "Quantos divisores naturais possui o número 72?", "alternativas": ["8", "9", "10", "11", "12"], "correta": 4, "comentario": "72=2³·3². Número de divisores: (3+1)(2+1)=12."}, {"bloco": "Matemática", "enunciado": "Qual é o menor número natural, diferente de zero, que é múltiplo de 6, de 8 e de 9 ao mesmo tempo?", "alternativas": ["48", "54", "72", "96", "144"], "correta": 2, "comentario": "MMC(6,8,9)=72."}, {"bloco": "Matemática", "enunciado": "Um número natural é divisível por 3 e por 5. Sabendo que ele está entre 80 e 100, esse número é:", "alternativas": ["85", "87", "90", "95", "96"], "correta": 2, "comentario": "Múltiplos de 15 entre 80 e 100: apenas 90."}, {"bloco": "Matemática", "enunciado": "Assinale a alternativa que apresenta apenas números racionais.", "alternativas": ["√2; 0,5; −3", "0,333...; 7/4; √9", "π; 1,2; 5", "√5; −1/2; 0,75", "1,4142...; 3; 2/3"], "correta": 1, "comentario": "0,333...=1/3, 7/4 e √9=3 são racionais. √2, π e √5 são irracionais."}, {"bloco": "Matemática", "enunciado": "Na reta real, o número −7/4 está localizado entre:", "alternativas": ["−2 e −1", "−1 e 0", "0 e 1", "−3 e −2", "1 e 2"], "correta": 0, "comentario": "−7/4 = −1,75, que está entre −2 e −1."}, {"bloco": "Matemática", "enunciado": "O valor de 0,75 + 2/5 é igual a:", "alternativas": ["1,05", "1,10", "1,15", "1,20", "1,25"], "correta": 2, "comentario": "0,75 + 0,40 = 1,15."}, {"bloco": "Matemática", "enunciado": "Qual dos números abaixo é irracional?", "alternativas": ["√16", "0,121212...", "−5/3", "√7", "2,5"], "correta": 3, "comentario": "√7 não é quadrado perfeito nem dízima periódica: é irracional. √16=4 e 0,121212...=4/33."}, {"bloco": "Matemática", "enunciado": "Ordenando os números −0,5; 1/3; −2; 0,75 em ordem crescente, obtém-se:", "alternativas": ["−0,5 < −2 < 1/3 < 0,75", "−2 < −0,5 < 1/3 < 0,75", "−2 < 1/3 < −0,5 < 0,75", "0,75 < 1/3 < −0,5 < −2", "−0,5 < 1/3 < 0,75 < −2"], "correta": 1, "comentario": "−2 < −0,5 < 0,333... < 0,75."}, {"bloco": "Matemática", "enunciado": "A fração geratriz da dízima periódica 0,272727... é:", "alternativas": ["27/90", "27/99", "27/100", "3/10", "27/10"], "correta": 1, "comentario": "0,272727... = 27/99 (período 27 sobre dois noves)."}, {"bloco": "Matemática", "enunciado": "Dados A={1,2,3,4} e B={3,4,5,6}, o conjunto A∩B é:", "alternativas": ["{1,2}", "{1,2,3,4,5,6}", "{5,6}", "{3,4}", "{ }"], "correta": 3, "comentario": "Interseção = elementos comuns aos dois: 3 e 4."}, {"bloco": "Matemática", "enunciado": "Se A={x ∈ ℝ | −2 ≤ x < 5}, então é correto afirmar que:", "alternativas": ["−2 ∉ A e 5 ∈ A", "0 ∉ A", "−2 ∈ A e 5 ∈ A", "−2 ∉ A e 5 ∉ A", "−2 ∈ A e 5 ∉ A"], "correta": 4, "comentario": "O sinal ≤ inclui o −2; o sinal < exclui o 5."}, {"bloco": "Matemática", "enunciado": "Um conjunto com 5 elementos possui quantos subconjuntos?", "alternativas": ["10", "16", "25", "32", "120"], "correta": 3, "comentario": "2⁵ = 32 subconjuntos."}, {"bloco": "Matemática", "enunciado": "Dados A={a,b,c} e B={b,c,d,e}, o conjunto A−B (diferença) é:", "alternativas": ["{a}", "{d,e}", "{b,c}", "{a,b,c,d,e}", "{ }"], "correta": 0, "comentario": "A−B guarda o que está em A e não está em B: apenas a."}, {"bloco": "Matemática", "enunciado": "A união dos intervalos [1,4] e [3,7] é o intervalo:", "alternativas": ["[1,7]", "[3,4]", "[1,4]", "[4,7]", "(1,7)"], "correta": 0, "comentario": "Os intervalos se sobrepõem; a união vai de 1 até 7, incluindo as pontas: [1,7]."}, {"bloco": "Matemática", "enunciado": "Em uma turma, 18 alunos gostam de Matemática, 12 gostam de Português e 5 gostam das duas. Quantos alunos gostam de pelo menos uma das duas disciplinas?", "alternativas": ["20", "30", "35", "23", "25"], "correta": 4, "comentario": "18+12−5=25. Os 5 que gostam das duas foram contados duas vezes."}, {"bloco": "Legislação", "enunciado": "Segundo a LDB (Lei nº 9.394/1996), a educação básica é formada por:", "alternativas": ["educação infantil, ensino fundamental e ensino médio", "ensino fundamental, ensino médio e ensino superior", "educação infantil e ensino fundamental, apenas", "ensino médio e educação profissional, apenas", "educação de jovens e adultos e ensino médio"], "correta": 0, "comentario": "Art. 21: a educação escolar compõe-se de educação básica (infantil, fundamental e médio) e educação superior."}, {"bloco": "Legislação", "enunciado": "De acordo com a LDB, o ensino fundamental obrigatório e gratuito tem duração de:", "alternativas": ["8 anos, dos 6 aos 14 anos", "9 anos, iniciando-se aos 6 anos de idade", "9 anos, iniciando-se aos 7 anos de idade", "8 anos, iniciando-se aos 7 anos de idade", "10 anos, dos 5 aos 15 anos"], "correta": 1, "comentario": "Art. 32: ensino fundamental obrigatório, com duração de 9 anos, gratuito na escola pública, iniciando-se aos 6 anos."}, {"bloco": "Legislação", "enunciado": "Entre os princípios do ensino previstos no art. 3º da LDB, está:", "alternativas": ["cobrança de mensalidade nas escolas públicas", "proibição da gestão democrática", "centralização das decisões pedagógicas no Ministério", "igualdade de condições para o acesso e permanência na escola", "valorização apenas da experiência extraescolar"], "correta": 3, "comentario": "Art. 3º, I: igualdade de condições para o acesso e permanência na escola. Também constam liberdade de aprender/ensinar, pluralismo de ideias, gratuidade do ensino público e gestão democrática."}, {"bloco": "Legislação", "enunciado": "Segundo a LDB, a carga horária mínima anual do ensino fundamental e do ensino médio é de:", "alternativas": ["600 horas, em 180 dias letivos", "720 horas, em 190 dias letivos", "800 horas, em 200 dias de efetivo trabalho escolar", "900 horas, em 210 dias letivos", "1.000 horas, em 220 dias letivos"], "correta": 2, "comentario": "Art. 24, I: mínimo de 800 horas anuais, distribuídas por no mínimo 200 dias de efetivo trabalho escolar."}, {"bloco": "Legislação", "enunciado": "A verificação do rendimento escolar, conforme a LDB, deve observar, entre outros critérios:", "alternativas": ["prevalência dos aspectos quantitativos sobre os qualitativos", "classificação apenas pela idade do aluno", "apenas provas finais, sem recuperação", "promoção automática em todos os anos", "avaliação contínua e cumulativa, com prevalência dos aspectos qualitativos sobre os quantitativos"], "correta": 4, "comentario": "Art. 24, V, a: avaliação contínua e cumulativa do desempenho, com prevalência dos aspectos qualitativos sobre os quantitativos e dos resultados ao longo do período sobre os de eventuais provas finais."}, {"bloco": "Legislação", "enunciado": "De acordo com a LDB, a formação de docentes para atuar na educação básica far-se-á, em regra:", "alternativas": ["apenas em cursos de curta duração", "em nível superior, em curso de licenciatura plena", "somente com diploma de bacharelado", "sem exigência de formação específica", "apenas em nível médio, na modalidade normal"], "correta": 1, "comentario": "Art. 62: formação em nível superior, em curso de licenciatura plena, admitida como formação mínima para a educação infantil e os cinco primeiros anos do fundamental a oferecida em nível médio, na modalidade normal."}, {"bloco": "Legislação", "enunciado": "Segundo a LDB, é dever do Estado garantir educação escolar pública com, entre outras garantias:", "alternativas": ["ensino fundamental obrigatório e gratuito, inclusive para os que a ele não tiveram acesso na idade própria", "ensino superior gratuito para todos os concluintes do médio", "transporte e alimentação apenas no ensino médio", "vaga em escola privada quando faltar vaga pública, em todos os casos", "material didático apenas para alunos bolsistas"], "correta": 0, "comentario": "Art. 4º, I: ensino fundamental obrigatório e gratuito, inclusive para os que a ele não tiveram acesso na idade própria."}, {"bloco": "Português", "enunciado": "Leia o texto: “A escola que apenas transmite conteúdos prepara o aluno para o exame, mas não para a vida. É quando o estudante aprende a perguntar, a duvidar e a relacionar o que estuda com o mundo ao seu redor que o conhecimento ganha sentido.” Segundo o texto, o conhecimento ganha sentido quando o aluno:", "alternativas": ["memoriza os conteúdos transmitidos", "se prepara apenas para o exame", "questiona e relaciona o estudo com a realidade", "evita duvidar do que aprende", "se afasta do mundo ao seu redor"], "correta": 2, "comentario": "O texto opõe a mera transmissão ao perguntar, duvidar e relacionar o estudo com o mundo ao redor."}, {"bloco": "Português", "enunciado": "No trecho “prepara o aluno para o exame, mas não para a vida”, a palavra “mas” expressa ideia de:", "alternativas": ["adição", "conclusão", "causa", "oposição", "condição"], "correta": 3, "comentario": "“Mas” é conjunção adversativa: expressa oposição/contraste."}, {"bloco": "Português", "enunciado": "Leia o texto: “Nas últimas décadas, o acesso à internet transformou a sala de aula. Contudo, a tecnologia, sozinha, não garante aprendizagem: sem mediação do professor, o aluno pode apenas trocar o caderno pela tela, sem mudar a forma de pensar.” De acordo com o texto, a tecnologia na sala de aula:", "alternativas": ["garante, por si só, a aprendizagem", "é inútil e deve ser retirada da escola", "precisa da mediação do professor para gerar aprendizagem", "substitui completamente o professor", "impede o aluno de pensar"], "correta": 2, "comentario": "O texto afirma que a tecnologia, sozinha, não garante aprendizagem e destaca a mediação do professor."}, {"bloco": "Português", "enunciado": "No trecho “sem mediação do professor, o aluno pode apenas trocar o caderno pela tela”, a expressão “trocar o caderno pela tela” sugere:", "alternativas": ["mudança profunda na forma de aprender", "uso proibido de tecnologia", "abandono total dos estudos", "melhora automática do desempenho", "substituição do suporte, sem mudança real"], "correta": 4, "comentario": "Trocar o suporte (caderno por tela) sem mudar a forma de pensar: mudança apenas aparente."}, {"bloco": "Português", "enunciado": "Leia o texto: “Embora muitos alunos cheguem à escola com o celular na mão, poucos sabem usá-lo para pesquisar, comparar fontes e produzir conhecimento. Cabe à escola ensinar também esse uso.” A palavra “Embora”, no início do texto, introduz uma ideia de:", "alternativas": ["causa", "concessão", "finalidade", "tempo", "comparação"], "correta": 1, "comentario": "“Embora” é conjunção concessiva: admite um fato sem impedir o que se afirma depois."}];
+const LETRAS = ["A","B","C","D","E"];
+let inicio = null, timer = null, segundos = 0;
+
+function fmt(s){const m=String(Math.floor(s/60)).padStart(2,"0");const ss=String(s%60).padStart(2,"0");return m+":"+ss;}
+
+function montar(){
+  const sec=document.getElementById("questoes");
+  QUESTOES.forEach((q,i)=>{
+    const div=document.createElement("div"); div.className="card"; div.id="q"+i;
+    let h='<span class="bloco">'+q.bloco+'</span>';
+    h+='<p class="enunciado"><strong>'+(i+1)+'.</strong> '+q.enunciado+'</p>';
+    q.alternativas.forEach((alt,j)=>{
+      h+='<label class="alt" id="alt-'+i+'-'+j+'"><input type="radio" name="q'+i+'" value="'+j+'" onchange="marcar('+i+','+j+')"> ('+LETRAS[j]+') '+alt+'</label>';
+    });
+    h+='<div class="comentario" id="com-'+i+'"></div>';
+    div.innerHTML=h; sec.appendChild(div);
+  });
+}
+function marcar(i,j){
+  for(let k=0;k<5;k++){document.getElementById("alt-"+i+"-"+k).classList.toggle("marcada",k===j);}
+  atualizarProgresso();
+}
+function respondidas(){let n=0;QUESTOES.forEach((q,i)=>{if(document.querySelector('input[name="q'+i+'"]:checked'))n++;});return n;}
+function atualizarProgresso(){document.getElementById("progresso").textContent=respondidas()+" de "+QUESTOES.length+" respondidas";}
+
+document.getElementById("btn-iniciar").onclick=function(){
+  montar();
+  document.getElementById("inicio").style.display="none";
+  document.getElementById("barra").style.display="flex";
+  document.getElementById("fim").style.display="block";
+  inicio=Date.now();
+  timer=setInterval(()=>{segundos=Math.floor((Date.now()-inicio)/1000);document.getElementById("cronometro").textContent=fmt(segundos);},500);
+  window.scrollTo(0,0);
+};
+
+document.getElementById("btn-finalizar").onclick=function(){
+  const faltam=QUESTOES.length-respondidas();
+  if(faltam>0 && !confirm("Faltam "+faltam+" questões sem resposta. Finalizar mesmo assim?")) return;
+  clearInterval(timer);
+  let acertos=0; const porBloco={}; const erros=[];
+  QUESTOES.forEach((q,i)=>{
+    if(!porBloco[q.bloco]) porBloco[q.bloco]={acertos:0,total:0};
+    porBloco[q.bloco].total++;
+    const sel=document.querySelector('input[name="q'+i+'"]:checked');
+    const resp=sel?parseInt(sel.value):-1;
+    const acertou=resp===q.correta;
+    if(acertou){acertos++;porBloco[q.bloco].acertos++;} else {erros.push(i+1);}
+    for(let k=0;k<5;k++){
+      const el=document.getElementById("alt-"+i+"-"+k);
+      el.classList.remove("marcada");
+      if(k===q.correta) el.classList.add("certa");
+      if(k===resp && !acertou) el.classList.add("errada");
+      el.querySelector("input").disabled=true;
+    }
+    const com=document.getElementById("com-"+i);
+    com.style.display="block";
+    if(!acertou) com.classList.add("erro");
+    com.innerHTML=(acertou?"✅ <strong>Você acertou.</strong> ":"❌ <strong>Você errou.</strong> Resposta certa: ("+LETRAS[q.correta]+"). ")+q.comentario;
+  });
+  const pct=Math.round(acertos/QUESTOES.length*100);
+  document.getElementById("placar").textContent=acertos+" / "+QUESTOES.length+" ("+pct+"%)";
+  document.getElementById("tempo-usado").textContent="Tempo usado: "+fmt(segundos);
+  let linhas="", resumoBlocos=[];
+  Object.keys(porBloco).forEach(b=>{
+    const p=porBloco[b]; const pc=Math.round(p.acertos/p.total*100);
+    linhas+="<tr><td>"+b+"</td><td>"+p.acertos+" / "+p.total+"</td><td>"+pc+"%</td></tr>";
+    resumoBlocos.push(b+": "+p.acertos+"/"+p.total+" ("+pc+"%)");
+  });
+  document.getElementById("por-bloco").innerHTML=linhas;
+  const hoje=new Date().toLocaleDateString("pt-BR");
+  document.getElementById("resumo").value=
+    "Simulado Semana 1 — "+hoje+"\n"+
+    "Placar: "+acertos+"/"+QUESTOES.length+" ("+pct+"%) em "+fmt(segundos)+"\n"+
+    resumoBlocos.join("\n")+"\n"+
+    "Questões erradas: "+(erros.length?erros.join(", "):"nenhuma");
+  document.getElementById("fim").style.display="none";
+  document.getElementById("resultado").style.display="block";
+  document.getElementById("resultado").scrollIntoView({behavior:"smooth"});
+};
+
+document.getElementById("btn-copiar").onclick=function(){
+  const t=document.getElementById("resumo"); t.select(); t.setSelectionRange(0,99999);
+  const ok=()=>{this.textContent="✔ Resumo copiado!";};
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t.value).then(ok).catch(()=>{document.execCommand("copy");ok();});
+  } else { document.execCommand("copy"); ok(); }
+};
+</script>
+</body>
+</html>

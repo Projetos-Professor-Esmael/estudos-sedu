@@ -1,0 +1,54 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plano SEDU — próxima tarefa</title><style>
+*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;margin:0;background:#eef6f0;color:#17301f}
+header{background:#0b6b3a;color:#fff;padding:20px}main{max-width:900px;margin:auto;padding:16px}
+.card{background:#fff;border:1px solid #cfe3d4;border-radius:14px;padding:16px;margin:14px 0;box-shadow:0 2px 8px #0001}
+label{display:block;margin:8px 0}input,select{padding:9px;border:1px solid #9db8a5;border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+button{background:#0b6b3a;color:#fff;border:0;border-radius:9px;padding:11px 16px;font-weight:700;cursor:pointer}
+.task{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid #d8e8dc;border-radius:10px;margin:9px 0}
+.task.done{opacity:.55;text-decoration:line-through}.tag{background:#e2f2e7;border-radius:99px;padding:2px 8px;font-size:.8rem}
+#next{border-left:6px solid #f2b705;font-size:1.05rem}small{color:#52665a}
+@media print{body{background:#fff}button,.no-print{display:none}.card{box-shadow:none;break-inside:avoid}@page{size:A4;margin:15mm}}
+</style></head><body>
+<header><h1>🎯 Plano SEDU-ES — Professor B · Matemática</h1><p>Edital → suas horas → cronograma → próxima tarefa → questão comentada</p></header>
+<main>
+<section class="card no-print"><h2>Suas horas por dia</h2>
+<div class="grid" id="hours"></div>
+<p><button onclick="gerar()">Gerar minha semana</button> <button onclick="window.print()">🖨️ Imprimir A4</button></p>
+<small>Planejador original. Não copia plataforma, questões nem textos de terceiros. Questões do banco são originais em estilo FCC.</small></section>
+<section class="card" id="next"><h2>▶ Próxima tarefa</h2><p id="nextText">Gere a semana para ver.</p></section>
+<section class="card"><h2>📅 Semana gerada</h2><div id="tasks"></div>
+<p id="summary"></p></section>
+<section class="card"><h2>Como encaixa no material atual</h2>
+<ul><li>Rotina 6h30–7h30, segunda a sábado; domingo descanso.</li>
+<li>Cada tarefa abre o HTML do dia / banco de 200 questões e volta para marcar feita.</li>
+<li>Erros alimentam revisão em 7 dias e o caderno de erros.</li><li>Veja domínio, meta semanal e discursiva no <a href="painel.html">Painel SEDU</a>. Foque com o <a href="pomodoro.html">Pomodoro</a> e revise com <a href="flashcards.html">flashcards</a>.</li>
+<li>Se um dia tiver menos tempo, a tarefa encolhe: revisão + questões primeiro, teoria só dos erros.</li></ul></section>
+</main><script>
+const dias=['Seg 28/12','Ter 29/12','Qua 30/12','Qui 31/12','Sex 01/01','Sáb 02/01'];
+const temas=[
+ ['Legislação','Dia 10 — Currículo do Espírito Santo e diretrizes estaduais','dia-10/questoes.html','revisar erros do Dia 4 (21/12)'],
+ ['Matemática','Dia 11 — Equações e inequações do 1º grau','dia-11/questoes.html','revisar erros do Dia 5 (22/12)'],
+ ['Matemática','Dia 12 — Função do 1º grau — gráfico, raiz e coeficiente angular','dia-12/questoes.html','revisar erros do simulado Semana 1 (23/12)'],
+ ['Pedagógicos','Dia 13 — Psicologia da Aprendizagem','dia-13/questoes.html','revisar erros do Dia 7 (24/12)'],
+ ['Matemática','Dia 14 — Função do 2º grau — vértice, raízes e discriminante','dia-14/questoes.html','revisar erros do Dia 8 (25/12)'],
+ ['Simulado','Dia 15 — Bloco cronometrado + caderno de erros','simulados/simulado-semana-02.html','revisar erros do Dia 9 (26/12)']];
+const hours=document.getElementById('hours');
+let horasSalvas=JSON.parse(localStorage.getItem('plano-sedu-horas')||'{}');
+dias.forEach((d,i)=>hours.innerHTML+=`<label>${d}<br><input id="h${i}" type="number" min="0" max="6" step="0.5" value="${horasSalvas[i]??1}"> h</label>`);
+let done=JSON.parse(localStorage.getItem('plano-sedu-prototipo')||'{}');
+function blocos(h){ if(h<=0)return 'Descanso / só revisão leve opcional';
+ const total=Math.round(h*60), rev=Math.max(5,Math.round(total*.1)), q=Math.round(total*.45), t=Math.round(total*.3), c=total-rev-q-t;
+ return `${rev} min revisão de erros · ${q} min questões · ${t} min teoria dos erros · ${c} min caderno de erros`;}
+function gerar(){let html='',total=0,first='';let hs={};dias.forEach((d,i)=>hs[i]=document.getElementById('h'+i).value);localStorage.setItem('plano-sedu-horas',JSON.stringify(hs));
+ temas.forEach((t,i)=>{const h=parseFloat(document.getElementById('h'+i).value||0);total+=h;
+  const id='t'+i; if(h>0&&!done[id]&&!first)first=`${dias[i]} — ${t[1]} (${blocos(h)}; revisão 7 dias: ${t[3]})`;
+  html+=`<div class="task ${done[id]?'done':''}"><input type="checkbox" ${done[id]?'checked':''} onchange="toggle('${id}',this.checked)">
+  <div><strong>${dias[i]} · ${t[1]}</strong> <span class="tag">${t[0]}</span><br><small>${blocos(h)} · Revisão 7 dias: ${t[3]}</small><br><a href="${t[2]}">Abrir questões do dia</a> · <a href="banco-questoes/index.html">Banco de questões</a> · <a href="painel.html">Painel</a> · <a href="index.html">Índice</a></div></div>`;});
+ document.getElementById('tasks').innerHTML=html;
+ document.getElementById('nextText').textContent=first||'Semana concluída 🎉 Domingo é descanso.';
+ document.getElementById('summary').textContent=`Total planejado: ${total} h/semana · feitas: ${Object.values(done).filter(Boolean).length}/${temas.length}`;}
+function toggle(id,v){done[id]=v;localStorage.setItem('plano-sedu-prototipo',JSON.stringify(done));gerar();}
+gerar();
+</script></body></html>

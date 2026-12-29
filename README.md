@@ -1,1 +1,53 @@
-# estudos-sedu
+# Concurso SEDU-ES — Professor B Matemática
+
+Repositório pessoal de estudos de Esmael para o concurso da Secretaria de Estado da Educação do Espírito Santo (SEDU-ES), cargo Professor B — Matemática.
+
+## A fórmula: meta + prazo + plano + ações
+
+- **Meta:** aprovação como professor efetivo de Matemática na SEDU-ES, saindo da designação temporária (DT). No edital de 2024 foram 240 vagas para Matemática, a maior disciplina.
+- **Prazo:** não há edital efetivo aberto em dezembro de 2026 nem previsão oficial confirmada. O prazo é interno: estar pronto **antes** do edital. Se ele sair em 2027, os cerca de 3 meses até a prova são de revisão, não de aprendizado.
+- **Plano:** conteúdo do último edital (SEGER/SEDU nº 01/2024, banca FCC), que repetiu o desenho do edital de 2022. Cronograma em [`cronograma.md`](cronograma.md).
+- **Ações:** 1 hora de qualidade por dia, 6 dias por semana — cerca de 300 horas até o fim de 2027. Constância vence intensidade.
+
+## Mapa da prova (edital 2024, FCC)
+
+60 questões objetivas + prova discursiva (estudo de caso) + avaliação de títulos, em 4 horas.
+
+| Bloco | Questões |
+|---|---:|
+| Língua Portuguesa | 12 |
+| Psicologia da Aprendizagem | 3 |
+| Conhecimentos Pedagógicos | 6 |
+| Uso de Tecnologia na Educação e Informática Básica | 4 |
+| Diretrizes, Parâmetros e Legislação para a Educação | 15 |
+| Componente curricular — Matemática | 20 |
+| **Total objetivo** | **60** |
+
+Mínimos de habilitação no edital de 2024: 50% nos conhecimentos básicos, 60% nos específicos e 36/60 no total. Matemática sozinha não aprova: legislação + pedagógicos somam 24 questões.
+
+A discursiva de professor é **estudo de caso**: 1 questão prática, até 15 linhas, apresentando soluções para uma situação da prática docente. Não é uma questão de Matemática para decompor.
+
+## A regra da 1 hora (formato anti-sono)
+
+Horário nas férias: **6h30–7h30**. Mesmo horário todo dia, celular longe.
+
+1. **5 min** — revisar os erros do dia anterior
+2. **25 min** — questões primeiro, cronometrado, **sem ler teoria antes**
+3. **20 min** — teoria só dos pontos errados
+4. **10 min** — preencher o caderno de erros
+
+Questão é ativa e dá retorno imediato; leitura longa de teoria, com o cérebro cansado de quem já deu aula, dá sono. Se o sono vier: levanta, água no rosto e volta para as questões — não para a leitura. Explicar em voz alta, como se estivesse dando aula, ajuda a fixar.
+
+## Índice dos dias
+
+| Dia | Data | Tema | Pasta |
+|---|---|---|---|
+| 01 | 17/12/2026 | Matemática — múltiplos, divisores, fatores primos, MMC e MDC | [`dia-01/`](dia-01/) |
+
+Os próximos dias seguem o [`cronograma.md`](cronograma.md) e serão adicionados um a um, cada um na sua pasta, com questões, gabarito comentado, teoria-resumo, caderno de erros e PDFs para imprimir.
+
+## Fontes oficiais
+
+- FCC — concurso SEDU-ES 2024: https://www.concursosfcc.com.br/concursos/sedes124/index.html
+- SEGER-ES — Concurso SEDU 01/2024: https://seger.es.gov.br/Sedu_1_2024
+- FCC — convocação do concurso de 2022: https://www.concursosfcc.com.br/concursos/sedes221/edital_seger-sedu_n0_08-convocacao_provas_e_entrega_de_titulos.pdf

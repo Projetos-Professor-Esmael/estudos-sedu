@@ -1,0 +1,37 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pomodoro SEDU — foco sem procrastinar</title><style>*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;margin:0;background:#eef6f0;color:#17301f}header{background:#0b6b3a;color:#fff;padding:20px}main{max-width:900px;margin:auto;padding:16px}.card{background:#fff;border:1px solid #cfe3d4;border-radius:14px;padding:16px;margin:14px 0}button{background:#0b6b3a;color:#fff;border:0;border-radius:9px;padding:11px 16px;font-weight:700;cursor:pointer;margin:4px}button.alt{background:#fff;color:#0b6b3a;border:1px solid #0b6b3a}input,select{padding:9px;border:1px solid #9db8a5;border-radius:8px;margin:4px}a{color:#0b6b3a}@media print{body{background:#fff}button,.no-print{display:none!important}.card{box-shadow:none;break-inside:avoid}@page{size:A4;margin:15mm}}
+#timer{font-size:4.5rem;font-weight:800;text-align:center}#phase{text-align:center;font-size:1.3rem}.bar{height:14px;background:#dcefe2;border-radius:99px;overflow:hidden}#fill{height:100%;background:#0b6b3a;width:0}</style></head><body>
+<header><h1>🍅 Pomodoro SEDU</h1><p>Um bloco por vez. Celular longe, só a próxima tarefa.</p></header><main>
+<section class="card"><div id="phase">Pronto para focar</div><div id="timer">25:00</div><div class="bar"><div id="fill"></div></div>
+<p style="text-align:center"><button onclick="preset(25,5)">25/5</button><button onclick="preset(50,10)">50/10</button><button onclick="preset(15,3)">15/3 leve</button></p>
+<p class="no-print">Personalizado: foco <input id="focusMin" type="number" min="1" max="120" value="25"> min · pausa <input id="breakMin" type="number" min="1" max="60" value="5"> min · ciclos <input id="cycles" type="number" min="1" max="12" value="2"></p>
+<p class="no-print"><label><input type="checkbox" id="sound" checked> som</label> <label><input type="checkbox" id="vibrate" checked> vibração</label></p>
+<p style="text-align:center"><button onclick="startPause()" id="startBtn">▶ Começar foco</button><button class="alt" onclick="reset()">↺ Zerar</button><button class="alt" onclick="skip()">⏭ Pular fase</button></p>
+<p id="status"></p></section>
+<section class="card"><h2>🎯 Antes de começar (30 segundos)</h2><ol><li>Abra a <a href="plano.html">próxima tarefa no planejador</a>.</li><li>Escolha só o primeiro bloco: revisão ou questões.</li><li>Se bater vontade de fugir, anote e volte — só até o timer tocar.</li></ol>
+<p><a href="flashcards.html">Flashcards</a> · <a href="banco-questoes/index.html">Banco</a> · <a href="painel.html">Painel</a> · <a href="index.html">Índice</a></p></section>
+<section class="card"><h2>📈 Sessões neste aparelho</h2><p id="history"></p><button class="alt no-print" onclick="clearHistory()">Limpar registro</button> <button class="alt" onclick="window.print()">🖨️ Imprimir A4</button></section>
+</main><script>
+let focus=25,pause=5,totalCycles=2,cycle=1,phase='foco',remaining=25*60,total=25*60,timer=null,running=false;
+let sessions=JSON.parse(localStorage.getItem('sedu-pomodoro-sessoes')||'[]');
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function render(){document.getElementById('timer').textContent=fmt(remaining);document.title=fmt(remaining)+' · '+(phase==='foco'?'Foco':'Pausa')+' SEDU';
+document.getElementById('phase').textContent=(phase==='foco'?'🎯 Foco':'☕ Pausa')+' · ciclo '+cycle+'/'+totalCycles;
+document.getElementById('fill').style.width=((total-remaining)/total*100)+'%';
+document.getElementById('startBtn').textContent=running?'⏸ Pausar':'▶ Começar '+(phase==='foco'?'foco':'pausa');
+let today=new Date().toISOString().slice(0,10),td=sessions.filter(x=>x.date===today);
+document.getElementById('history').textContent=sessions.length?('Hoje: '+td.length+' bloco(s) de foco · total registrado: '+sessions.length+' bloco(s), '+sessions.reduce((a,x)=>a+x.minutes,0)+' min.'):'Nenhuma sessão registrada ainda. O primeiro bloco conta.';}
+function preset(f,p){document.getElementById('focusMin').value=f;document.getElementById('breakMin').value=p;reset()}
+function readSettings(){focus=Math.max(1,+document.getElementById('focusMin').value||25);pause=Math.max(1,+document.getElementById('breakMin').value||5);totalCycles=Math.max(1,+document.getElementById('cycles').value||1)}
+function reset(){clearInterval(timer);running=false;readSettings();cycle=1;phase='foco';remaining=total=focus*60;document.getElementById('status').textContent='';render()}
+function beep(){if(document.getElementById('vibrate').checked&&navigator.vibrate)navigator.vibrate([200,100,200]);
+if(document.getElementById('sound').checked){try{let ctx=new(window.AudioContext||window.webkitAudioContext)(),o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=880;g.gain.value=.15;o.start();o.stop(ctx.currentTime+.6)}catch(e){}}}
+function finishPhase(){beep();if(phase==='foco'){sessions.push({date:new Date().toISOString().slice(0,10),minutes:focus,at:new Date().toISOString()});localStorage.setItem('sedu-pomodoro-sessoes',JSON.stringify(sessions));
+if(cycle>=totalCycles){running=false;clearInterval(timer);document.getElementById('status').textContent='🎉 Ciclos concluídos. Registre o placar e descanse.';remaining=0;render();return}
+phase='pausa';remaining=total=pause*60;document.getElementById('status').textContent='Bloco feito ✅ Pausa de verdade: levante, água, longe da tela.';}
+else{cycle++;phase='foco';remaining=total=focus*60;document.getElementById('status').textContent='Pausa acabou. Próximo bloco, sem negociar.';}render()}
+function tick(){remaining--;if(remaining<=0)finishPhase();else render()}
+function startPause(){if(running){clearInterval(timer);running=false;render();return}readSettings();if(remaining<=0)reset();running=true;timer=setInterval(tick,1000);render()}
+function skip(){finishPhase()}
+function clearHistory(){sessions=[];localStorage.removeItem('sedu-pomodoro-sessoes');render()}
+render();
+</script></body></html>
