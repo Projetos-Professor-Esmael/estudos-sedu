@@ -8,7 +8,7 @@
 <p style="text-align:center"><button onclick="startPause()" id="startBtn">▶ Começar foco</button><button class="alt" onclick="reset()">↺ Zerar</button><button class="alt" onclick="skip()">⏭ Pular fase</button></p>
 <p id="status"></p></section>
 <section class="card"><h2>🎯 Antes de começar (30 segundos)</h2><ol><li>Abra a <a href="plano.html">próxima tarefa no planejador</a>.</li><li>Escolha só o primeiro bloco: revisão ou questões.</li><li>Se bater vontade de fugir, anote e volte — só até o timer tocar.</li></ol>
-<p><a href="flashcards.html">Flashcards</a> · <a href="banco-questoes/index.html">Banco</a> · <a href="painel.html">Painel</a> · <a href="index.html">Índice</a></p></section>
+<p><a href="sessao.html"><strong>▶ Sessão guiada</strong></a> · <a href="flashcards.html">Flashcards</a> · <a href="banco-questoes/index.html">Banco</a> · <a href="painel.html">Painel</a> · <a href="index.html">Índice</a></p></section>
 <section class="card"><h2>📈 Sessões neste aparelho</h2><p id="history"></p><button class="alt no-print" onclick="clearHistory()">Limpar registro</button> <button class="alt" onclick="window.print()">🖨️ Imprimir A4</button></section>
 </main><script>
 let focus=25,pause=5,totalCycles=2,cycle=1,phase='foco',remaining=25*60,total=25*60,timer=null,running=false;
@@ -33,5 +33,10 @@ function tick(){remaining--;if(remaining<=0)finishPhase();else render()}
 function startPause(){if(running){clearInterval(timer);running=false;render();return}readSettings();if(remaining<=0)reset();running=true;timer=setInterval(tick,1000);render()}
 function skip(){finishPhase()}
 function clearHistory(){sessions=[];localStorage.removeItem('sedu-pomodoro-sessoes');render()}
+try{var _p=JSON.parse(localStorage.getItem('sedu-prefs')||'{}');
+if(_p.focoMin){document.getElementById('focusMin').value=_p.focoMin;focus=_p.focoMin;remaining=total=focus*60}
+var _meta=_p.metaDiariaMin||60,_hoje=new Date().toISOString().slice(0,10);
+var _min=sessions.filter(x=>x.date===_hoje).reduce((a,x)=>a+x.minutes,0);
+document.getElementById('status').textContent='🎯 Meta de hoje: '+_min+'/'+_meta+' min ('+Math.min(100,Math.round(_min/_meta*100))+'%). Ajuste nome, meta e tema na sessão guiada.';}catch(e){}
 render();
 </script><script src="assets/educa.js" data-base="" defer></script></body></html>

@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#0b7a43">
 <title>SEDU-ES Matemática — seu estudo de hoje</title>
 <link rel="stylesheet" href="assets/educa.css">
+<script src="assets/sedu-core.js"></script>
 <style>
 .hero{background:linear-gradient(135deg,#064e2a,#0b7a43 55%,#12a15c);color:#fff;border-radius:0 0 32px 32px;
   padding:38px 20px 34px;position:relative;overflow:hidden}
@@ -75,10 +76,10 @@ p.secao-sub{color:var(--muted);margin:0 0 16px}
 <header class="hero">
   <div class="wrap">
     <span class="kicker">🎓 Concurso SEDU-ES · Professor B</span>
-    <h1>Matemática, 1 hora por dia. Sem enrolação.</h1>
+    <h1 id="hero-titulo">Matemática, 1 hora por dia. Sem enrolação.</h1>
     <p>Questões originais em estilo FCC, gabarito comentado e teoria só dos erros — do celular ou impresso para a aula.</p>
     <div class="acoes">
-      <a class="primario" id="cta-hoje" href="plano.html">▶ Começar o estudo de hoje</a>
+      <a class="primario" id="cta-hoje" href="sessao.html">▶ Sessão guiada de hoje</a>
       <a class="secundario" href="banco-questoes/index.html">🎯 Banco de questões</a>
       <a class="secundario" href="pomodoro.html">🍅 Focar com Pomodoro</a>
     </div>
@@ -92,6 +93,13 @@ p.secao-sub{color:var(--muted);margin:0 0 16px}
     <div class="stat"><div class="num" id="st-questoes">–</div><div class="rot">questões no material</div></div>
     <div class="stat"><div class="num" id="st-respondidas">0</div><div class="rot">respondidas no banco</div></div>
     <div class="stat"><div class="num" id="st-acerto">—</div><div class="rot">seu % de acertos</div></div>
+    <div class="stat"><div class="num" id="st-meta">0 min</div><div class="rot" id="st-meta-rot">meta de foco de hoje</div>
+      <div class="barra" role="progressbar" aria-label="Meta diária de foco" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="st-meta-wrap"><i id="st-meta-barra" style="width:0%"></i></div></div>
+  </section>
+
+  <section class="hoje" id="sessao-card" aria-label="Sessão guiada" style="margin-bottom:14px">
+    <div class="txt"><h3>▶ Sessão guiada</h3><p id="sessao-txt">Revisão → foco → questões → gabarito → fechar o dia, num fluxo só.</p></div>
+    <a id="sessao-link" href="sessao.html">Iniciar sessão →</a>
   </section>
 
   <section class="hoje" id="hoje" aria-label="Próximo passo">
@@ -126,6 +134,26 @@ p.secao-sub{color:var(--muted);margin:0 0 16px}
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
   function fmtData(iso){var p=iso.split("-");return p[2]+"/"+p[1]+"/"+p[0]}
 
+  function sessaoCard(){
+    if(window.SEDU){
+      document.getElementById("hero-titulo").textContent=SEDU.saudacao()+". Matemática, 1 hora por dia.";
+      var p=SEDU.pomodoroHoje();
+      document.getElementById("st-meta").textContent=p.minutos+" min";
+      document.getElementById("st-meta-rot").textContent="meta de foco de hoje: "+p.meta+" min ("+p.pct+"%)";
+      document.getElementById("st-meta-barra").style.width=p.pct+"%";
+      document.getElementById("st-meta-wrap").setAttribute("aria-valuenow",p.pct);
+      var ses=SEDU.sessao();
+      if(ses&&!ses.concluida&&SEDU.progressoSessao(ses)>0){
+        document.getElementById("sessao-txt").innerHTML="⏸ Sessão do <strong>Dia "+ses.dia+"</strong> em andamento, "+
+          SEDU.progressoSessao(ses)+"% feita. Continue de onde parou.";
+        document.getElementById("sessao-link").textContent="Continuar sessão →";
+      }else if(ses&&ses.concluida){
+        document.getElementById("sessao-txt").innerHTML="🏁 Sessão do <strong>Dia "+ses.dia+"</strong> concluída. "+
+          "Quando quiser, inicie a do próximo dia.";
+        document.getElementById("sessao-link").textContent="Nova sessão →";
+      }
+    }
+  }
   function stats(){
     var resp={}; try{resp=JSON.parse(localStorage.getItem("sedu-banco-resp")||"{}")}catch(e){}
     var ids=Object.keys(resp), acertos=0;
@@ -150,7 +178,7 @@ p.secao-sub{color:var(--muted);margin:0 0 16px}
       "Comece com 5 min refazendo só os erros de 7 dias atrás, depois 25 min de questões com Pomodoro.";
     var link=document.getElementById("hoje-link");
     link.href=href; link.textContent="Estudar o Dia "+pendente.dia+" →";
-    document.getElementById("cta-hoje").href=href;
+    document.getElementById("cta-hoje").href="sessao.html?dia="+pendente.dia;
   }
 
   function renderTools(){
@@ -184,7 +212,8 @@ p.secao-sub{color:var(--muted);margin:0 0 16px}
         ? '<a class="principal" href="'+esc(d.href)+'">Abrir simulado</a>'
         : '<a class="principal" href="'+d.pasta+'/questoes.html">Questões</a>'
           +'<a href="'+d.pasta+'/gabarito-comentado.html">Gabarito</a>'
-          +'<a href="'+d.pasta+'/teoria-resumo.html">Teoria</a>';
+          +'<a href="'+d.pasta+'/teoria-resumo.html">Teoria</a>'
+          +'<a href="sessao.html?dia='+d.dia+'">▶ Sessão</a>';
       return '<article class="dia'+(d.dia===ultimo?" novo":"")+(feitos[d.dia]?" feito":"")+'">'
         +'<div class="topo"><span class="n" aria-hidden="true">'+(feitos[d.dia]?"✓":d.dia)+'</span>'
         +'<div><h3>Dia '+d.dia+" — "+esc(d.tema)+'</h3>'
@@ -218,7 +247,7 @@ p.secao-sub{color:var(--muted);margin:0 0 16px}
       "Não consegui carregar a lista de dias agora. Confira a conexão e atualize a página — as ferramentas acima continuam acessíveis pelo menu.";
     stats();
   });
-  stats();
+  stats(); sessaoCard();
 })();
 </script>
 </body>

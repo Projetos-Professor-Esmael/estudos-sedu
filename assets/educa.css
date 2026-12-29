@@ -74,3 +74,39 @@ th,td{border:1px solid var(--linha)!important;padding:9px 11px!important}
   .card,.q{box-shadow:none!important;break-inside:avoid}
   *{-webkit-print-color-adjust:economy;print-color-adjust:economy}
 }
+
+/* Tema escuro (personalização: sedu-prefs.tema; aplicado por sedu-core.js/educa.js) */
+html[data-tema="escuro"]{
+  --verde:#1db954;--verde-escuro:#7fe0a8;--verde-claro:#173a26;--verde-nevoa:#12241a;
+  --tinta:#e8f3ec;--muted:#a7bcae;--linha:#264435;--card:#152a1e;
+  --sombra:0 10px 30px rgba(0,0,0,.45),0 2px 8px rgba(0,0,0,.35);
+  --foco:0 0 0 3px #0d1f14,0 0 0 6px var(--verde);
+  color-scheme:dark;
+}
+html[data-tema="escuro"] body{background:linear-gradient(180deg,#0d1f14,#0a1810 340px)!important}
+html[data-tema="escuro"] .educa-nav{background:rgba(13,31,20,.92)}
+html[data-tema="escuro"] .educa-logo{color:var(--tinta)}
+html[data-tema="escuro"] .educa-links a[aria-current="page"]{background:var(--verde);color:#06280f}
+html[data-tema="escuro"] button,html[data-tema="escuro"] .btn{background:#0b7a43!important;color:#fff!important}
+html[data-tema="escuro"] button:hover,html[data-tema="escuro"] .btn:hover{background:#0e9956!important}
+html[data-tema="escuro"] button.alt{background:var(--card)!important;color:var(--verde-escuro)!important;border-color:var(--verde)!important}
+html[data-tema="escuro"] input,html[data-tema="escuro"] select,html[data-tema="escuro"] textarea{
+  background:#0f2417;color:var(--tinta);border-color:var(--linha)!important}
+html[data-tema="escuro"] .q,html[data-tema="escuro"] .stat,html[data-tema="escuro"] .tool,
+html[data-tema="escuro"] .dia,html[data-tema="escuro"] .vazio{background:var(--card);border-color:var(--linha);color:var(--tinta)}
+html[data-tema="escuro"] .tool p,html[data-tema="escuro"] .dia .meta{color:var(--muted)}
+html[data-tema="escuro"] .chip{background:var(--card);color:var(--muted);border-color:var(--linha)}
+html[data-tema="escuro"] .chip[aria-pressed="true"]{background:#0b7a43;color:#fff}
+html[data-tema="escuro"] .hoje{background:linear-gradient(135deg,#2a230d,var(--card));border-color:#5c4d14}
+html[data-tema="escuro"] .hoje p{color:var(--muted)}
+html[data-tema="escuro"] .dia .links a{background:var(--verde-nevoa);color:var(--verde-escuro);border-color:var(--linha)}
+html[data-tema="escuro"] .dia .links a.principal{background:#0b7a43;color:#fff}
+html[data-tema="escuro"] .dia.novo{box-shadow:0 0 0 2px #5c4d14,var(--sombra)}
+html[data-tema="escuro"] th{background:var(--verde-claro)}
+html[data-tema="escuro"] ::selection{background:#1d5c38}
+.educa-tema{margin-left:2px;background:transparent!important;color:var(--muted)!important;
+  border:1.5px solid var(--linha)!important;border-radius:999px!important;padding:8px 12px!important;
+  min-height:42px;font-size:1rem;line-height:1}
+.educa-tema:hover{background:var(--verde-claro)!important;transform:none}
+@media print{html[data-tema="escuro"] body{background:#fff!important;color:#000!important}
+  html[data-tema="escuro"] .card,html[data-tema="escuro"] .q{background:#fff!important;color:#000!important}}

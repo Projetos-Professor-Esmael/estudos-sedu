@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Sessão guiada SEDU-ES: revisão, Pomodoro, questões, gabarito e conclusão num fluxo só, com progresso salvo neste aparelho.">
+<meta name="theme-color" content="#0b7a43">
+<title>Sessão guiada — SEDU-ES Matemática</title>
+<link rel="stylesheet" href="assets/educa.css">
+<script src="assets/sedu-core.js"></script>
+<style>
+main{max-width:880px;margin:auto;padding:20px 16px 56px}
+.hero-s{background:linear-gradient(135deg,#064e2a,#0b7a43 55%,#12a15c);color:#fff;border-radius:24px;
+  padding:26px 22px;box-shadow:var(--sombra)}
+.hero-s h1{margin:6px 0 4px;font-size:clamp(1.5rem,4.5vw,2.2rem);letter-spacing:-.02em;line-height:1.12}
+.hero-s p{margin:0;opacity:.94}
+.kicker{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+  padding:4px 11px;border-radius:999px;font-size:.8rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.meta-linha{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.meta-linha span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);
+  border-radius:999px;padding:6px 12px;font-size:.86rem;font-weight:700}
+.progresso{margin:20px 0 6px}
+.progresso .rot{display:flex;justify-content:space-between;font-weight:800;font-size:.92rem;color:var(--muted)}
+.barra{height:14px;background:var(--verde-claro);border-radius:999px;overflow:hidden;margin-top:8px}
+.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--verde),#12a15c);
+  border-radius:999px;transition:width .45s}
+.passos{display:grid;gap:12px;margin-top:18px}
+.passo{background:var(--card);border:1.5px solid var(--linha);border-radius:var(--raio);
+  box-shadow:var(--sombra);padding:18px;opacity:.72}
+.passo.atual{opacity:1;border-color:var(--verde)}
+.passo.feito{opacity:1;border-color:var(--verde);background:var(--verde-nevoa)}
+.passo .cab{display:flex;gap:12px;align-items:flex-start}
+.passo .ic{width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;
+  font-size:1.35rem;background:var(--verde-claro)}
+.passo.feito .ic{background:var(--verde);color:#fff}
+.passo h2{margin:2px 0 2px;font-size:1.08rem}
+.passo .sub{color:var(--muted);font-size:.9rem;margin:0}
+.passo .tempo{margin-left:auto;flex:none;background:var(--verde-claro);color:var(--verde-escuro);
+  border-radius:999px;padding:3px 10px;font-size:.78rem;font-weight:900;white-space:nowrap}
+.passo .corpo{margin-top:14px;display:none}
+.passo.atual .corpo,.passo.feito .corpo{display:block}
+.acoes{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.acoes a{text-decoration:none;font-weight:800;border-radius:12px;padding:12px 16px;min-height:46px;
+  display:inline-flex;align-items:center;background:var(--verde-nevoa);color:var(--verde-escuro);
+  border:1.5px solid var(--linha)}
+.acoes a.principal{background:var(--verde);color:#fff;border-color:var(--verde)}
+.dado{background:var(--verde-nevoa);border:1px solid var(--linha);border-radius:14px;padding:12px 14px;margin-top:12px}
+.timer{font-size:clamp(3rem,14vw,4.6rem);font-weight:900;text-align:center;letter-spacing:-.03em;line-height:1.05}
+.timer-rot{text-align:center;color:var(--muted);font-weight:800}
+.timer-acoes{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:10px}
+.resumo{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
+.resumo div{background:var(--verde-nevoa);border:1px solid var(--linha);border-radius:14px;padding:12px;text-align:center}
+.resumo .num{font-size:1.5rem;font-weight:900;color:var(--verde-escuro)}
+.resumo .rot{color:var(--muted);font-size:.82rem;font-weight:700}
+.prefs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.prefs label{display:block;font-weight:800;font-size:.92rem}
+.prefs input,.prefs select{width:100%;margin-top:6px}
+.tema-opcoes{display:flex;gap:8px;margin-top:6px}
+.tema-opcoes button{flex:1;background:var(--card)!important;color:var(--verde-escuro)!important;
+  border:1.5px solid var(--linha)!important}
+.tema-opcoes button[aria-pressed="true"]{background:var(--verde)!important;color:#fff!important;border-color:var(--verde)!important}
+.seletor-dia{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:14px}
+.seletor-dia select{flex:1 1 240px}
+.aviso{border:1.5px solid #f0d98a;background:#fff8e1;color:#5c4700;border-radius:14px;padding:12px 14px;margin-top:14px}
+html[data-tema="escuro"] .aviso{background:#2a230d;color:#f0d98a;border-color:#5c4d14}
+@media print{.hero-s{background:none;color:#000;box-shadow:none;border-bottom:2px solid var(--verde);border-radius:0}
+  .passo{opacity:1;box-shadow:none;break-inside:avoid}.passo .corpo{display:block}
+  .acoes,.timer-acoes,.seletor-dia,.no-print{display:none!important}main{padding:0}}
+</style>
+</head>
+<body>
+<main id="conteudo">
+  <section class="hero-s">
+    <span class="kicker">▶ Sessão guiada</span>
+    <h1 id="titulo">Seu estudo de hoje, passo a passo</h1>
+    <p id="subtitulo">Revisão → foco → questões → gabarito → fechar o dia. O progresso fica salvo neste aparelho: feche e continue de onde parou.</p>
+    <div class="meta-linha" id="meta-linha" aria-label="Resumo de hoje"></div>
+    <div class="seletor-dia no-print">
+      <label for="dia" style="font-weight:800">Dia da sessão</label>
+      <select id="dia" aria-label="Escolher o dia da sessão"></select>
+      <button type="button" id="reiniciar" class="alt">↺ Reiniciar sessão</button>
+    </div>
+  </section>
+
+  <div id="continuar" class="aviso" hidden></div>
+
+  <section class="progresso" aria-label="Progresso da sessão">
+    <div class="rot"><span id="prog-txt">Sessão não iniciada</span><span id="prog-pct">0%</span></div>
+    <div class="barra" role="progressbar" aria-label="Progresso da sessão" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="prog-wrap"><i id="prog-barra"></i></div>
+  </section>
+
+  <section class="passos" id="passos" aria-live="polite"></section>
+
+  <section class="card" style="margin-top:22px" aria-label="Personalização">
+    <h2 style="margin-top:0">⚙️ Do seu jeito</h2>
+    <p style="color:var(--muted)">Nome, meta diária e tema ficam salvos neste aparelho e valem para o site inteiro.</p>
+    <div class="prefs">
+      <div><label for="pref-nome">Como te chamo</label>
+        <input id="pref-nome" type="text" placeholder="Ex.: Esmael" autocomplete="name"></div>
+      <div><label for="pref-meta">Meta diária de foco (min)</label>
+        <input id="pref-meta" type="number" min="5" max="480" step="5"></div>
+      <div><label for="pref-foco">Bloco de foco (min)</label>
+        <input id="pref-foco" type="number" min="5" max="120" step="5"></div>
+      <div><label>Tema</label>
+        <div class="tema-opcoes" role="group" aria-label="Tema claro ou escuro">
+          <button type="button" data-tema-op="claro">☀️ Claro</button>
+          <button type="button" data-tema-op="escuro">🌙 Escuro</button>
+          <button type="button" data-tema-op="auto">📱 Auto</button>
+        </div></div>
+    </div>
+    <p id="pref-ok" role="status" style="font-weight:800;color:var(--verde-escuro)"></p>
+  </section>
+</main>
+
+<button class="btn-imprimir" onclick="window.print()">🖨️ Imprimir</button>
+<script src="assets/educa.js" data-base="" defer></script>
+<script>
+(function(){
+  "use strict";
+  var dados=null, sessao=SEDU.sessao();
+  var $=function(id){return document.getElementById(id)};
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function diaInfo(n){return dados?dados.dias.filter(function(d){return d.dia===n})[0]:null}
+  function proximoDia(){if(!dados)return 1;var f=SEDU.diasConcluidos();
+    var p=dados.dias.filter(function(d){return !f[d.dia]})[0];
+    return p?p.dia:dados.dias[dados.dias.length-1].dia}
+
+  /* ---------- cabeçalho e meta ---------- */
+  function cabecalho(){
+    var p=SEDU.pomodoroHoje(), fc=SEDU.flashcardsVencidos(), b=SEDU.statsBanco();
+    $("titulo").textContent=SEDU.saudacao()+" — sessão guiada";
+    $("meta-linha").innerHTML=
+      "<span>🎯 Meta de hoje: "+p.minutos+"/"+p.meta+" min ("+p.pct+"%)</span>"+
+      "<span>🃏 "+fc.vencidos+" flashcard(s) vencido(s)</span>"+
+      "<span>🎯 Banco: "+b.respondidas+" respondidas"+(b.pct==null?"":" · "+b.pct+"% de acertos")+"</span>"+
+      "<span>❌ "+b.erros.length+" erro(s) no caderno</span>";
+  }
+
+  /* ---------- passos ---------- */
+  function corpoPasso(p,d){
+    var fc=SEDU.flashcardsVencidos(), b=SEDU.statsBanco(), prefs=SEDU.prefs();
+    if(p.id==="revisao")return '<div class="dado">🃏 <strong>'+fc.vencidos+'</strong> flashcard(s) vencido(s) e '+
+      '<strong>'+b.erros.length+'</strong> erro(s) no caderno do banco. Cinco minutos só nisso — é a revisão que fixa.</div>'+
+      '<div class="acoes"><a class="principal" href="flashcards.html?revisao=1">🃏 Revisar flashcards vencidos</a>'+
+      '<a href="banco-questoes/index.html?erros=1">❌ Caderno de erros</a></div>';
+    if(p.id==="foco")return '<div class="timer-rot" id="timer-rot">Bloco de '+prefs.focoMin+' min — celular longe</div>'+
+      '<div class="timer" id="timer" aria-live="off">'+String(prefs.focoMin).padStart(2,"0")+':00</div>'+
+      '<div class="timer-acoes"><button type="button" id="timer-btn">▶ Começar foco</button>'+
+      '<button type="button" class="alt" id="timer-zerar">↺ Zerar</button>'+
+      '<a href="pomodoro.html" style="align-self:center;font-weight:800">Pomodoro completo →</a></div>'+
+      '<p style="color:var(--muted);margin-bottom:0">Ao terminar, o bloco entra sozinho na sua meta diária e no histórico do Pomodoro.</p>';
+    if(p.id==="questoes")return d&&d.href
+      ? '<div class="acoes"><a class="principal" href="'+esc(d.href)+'">📝 Abrir o simulado</a></div>'
+      : '<div class="acoes"><a class="principal" href="'+d.pasta+'/questoes.html">📝 Questões do Dia '+d.dia+'</a>'+
+        '<a href="'+d.pasta+'/teoria-resumo.html">📖 Teoria (só se travar)</a></div>'+
+        '<p style="color:var(--muted);margin-bottom:0">Imprima em A4 se preferir papel. Volte aqui e marque o passo.</p>';
+    if(p.id==="gabarito")return d&&d.href
+      ? '<p style="margin:0">Confira o resultado no próprio simulado e anote os tipos de erro.</p>'
+      : '<div class="acoes"><a class="principal" href="'+d.pasta+'/gabarito-comentado.html">✅ Gabarito comentado do Dia '+d.dia+'</a>'+
+        '<a href="painel.html">📊 Ver domínio no painel</a></div>';
+    if(p.id==="concluir"){var p2=SEDU.pomodoroHoje();
+      return '<div class="resumo"><div><div class="num">'+p2.minutos+' min</div><div class="rot">foco hoje · meta '+p2.meta+'</div></div>'+
+      '<div><div class="num">'+b.respondidas+'</div><div class="rot">questões no banco</div></div>'+
+      '<div><div class="num">'+(b.pct==null?"—":b.pct+"%")+'</div><div class="rot">acertos no banco</div></div>'+
+      '<div><div class="num">'+fc.vencidos+'</div><div class="rot">flashcards vencidos</div></div></div>'+
+      '<p style="color:var(--muted)">Ao concluir, o Dia '+d.dia+' é marcado como feito na página principal e no planejador.</p>'}
+    return "";
+  }
+
+  function render(){
+    cabecalho();
+    if(!dados||!sessao)return;
+    var d=diaInfo(sessao.dia)||dados.dias[dados.dias.length-1];
+    $("dia").value=String(sessao.dia);
+    var pct=SEDU.progressoSessao(sessao);
+    $("prog-barra").style.width=pct+"%";
+    $("prog-wrap").setAttribute("aria-valuenow",pct);
+    $("prog-pct").textContent=pct+"%";
+    $("prog-txt").textContent=sessao.concluida
+      ? "🏁 Sessão do Dia "+sessao.dia+" concluída. Bom trabalho!"
+      : "Dia "+sessao.dia+" — "+d.tema+" · passo "+Math.min(sessao.passo+1,SEDU.PASSOS.length)+" de "+SEDU.PASSOS.length;
+    $("passos").innerHTML=SEDU.PASSOS.map(function(p,i){
+      var feito=!!sessao.feitos[p.id], atual=i===sessao.passo&&!sessao.concluida;
+      var min=p.id==="foco"?SEDU.prefs().focoMin:p.min;
+      return '<article class="passo'+(atual?" atual":"")+(feito?" feito":"")+'">'+
+        '<div class="cab"><span class="ic" aria-hidden="true">'+(feito?"✓":p.icone)+'</span>'+
+        '<div><h2>'+(i+1)+". "+p.titulo+'</h2><p class="sub">'+p.desc+'</p></div>'+
+        '<span class="tempo">~'+min+' min</span></div>'+
+        '<div class="corpo">'+corpoPasso(p,d)+
+        '<div class="acoes no-print">'+
+        (feito
+          ? '<button type="button" class="alt" data-desfazer="'+i+'">↩ Desmarcar</button>'
+          : '<button type="button" data-feito="'+i+'">'+(p.id==="concluir"?"🏁 Concluir o Dia "+sessao.dia:"✔ Feito, próximo passo")+'</button>')+
+        '</div></div></article>';
+    }).join("");
+    ligarPassos(); ligarTimer();
+  }
+
+  function ligarPassos(){
+    Array.prototype.forEach.call(document.querySelectorAll("[data-feito]"),function(btn){
+      btn.addEventListener("click",function(){
+        var i=+btn.dataset.feito,p=SEDU.PASSOS[i];
+        sessao.feitos[p.id]=true;
+        if(p.id==="concluir"){sessao.concluida=true;SEDU.marcarDia(sessao.dia,true)}
+        else sessao.passo=Math.min(i+1,SEDU.PASSOS.length-1);
+        SEDU.salvarSessao(sessao);render();
+        var atual=document.querySelector(".passo.atual");
+        if(atual)atual.scrollIntoView({behavior:"smooth",block:"center"});
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-desfazer]"),function(btn){
+      btn.addEventListener("click",function(){
+        var i=+btn.dataset.desfazer,p=SEDU.PASSOS[i];
+        delete sessao.feitos[p.id];sessao.concluida=false;sessao.passo=i;
+        if(p.id==="concluir")SEDU.marcarDia(sessao.dia,false);
+        SEDU.salvarSessao(sessao);render();
+      });
+    });
+  }
+
+  /* ---------- timer de foco integrado ---------- */
+  var timer=null,restante=0;
+  function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+  function ligarTimer(){
+    var btn=$("timer-btn");if(!btn)return;
+    var total=SEDU.prefs().focoMin*60;restante=total;
+    function mostra(){$("timer").textContent=fmt(restante);
+      document.title=fmt(restante)+" · Foco SEDU"}
+    btn.addEventListener("click",function(){
+      if(timer){clearInterval(timer);timer=null;btn.textContent="▶ Continuar foco";return}
+      btn.textContent="⏸ Pausar";
+      timer=setInterval(function(){restante--;mostra();
+        if(restante<=0){clearInterval(timer);timer=null;
+          SEDU.registrarPomodoro(SEDU.prefs().focoMin);
+          if(navigator.vibrate)navigator.vibrate([200,100,200]);
+          $("timer-rot").textContent="🎉 Bloco concluído e registrado na meta de hoje";
+          btn.textContent="▶ Novo bloco";restante=total;cabecalho();
+          document.title="Sessão guiada — SEDU-ES Matemática";
+        }},1000);
+    });
+    $("timer-zerar").addEventListener("click",function(){
+      clearInterval(timer);timer=null;restante=total;mostra();btn.textContent="▶ Começar foco"});
+    mostra();
+  }
+
+  /* ---------- personalização ---------- */
+  function prefsUI(){
+    var p=SEDU.prefs();
+    $("pref-nome").value=p.nome;$("pref-meta").value=p.metaDiariaMin;$("pref-foco").value=p.focoMin;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-tema-op]"),function(b){
+      b.setAttribute("aria-pressed",String(b.dataset.temaOp===p.tema))});
+  }
+  function salvarPrefsUI(msg){
+    SEDU.salvarPrefs({nome:$("pref-nome").value.trim(),
+      metaDiariaMin:Math.max(5,+$("pref-meta").value||60),
+      focoMin:Math.max(5,+$("pref-foco").value||25)});
+    $("pref-ok").textContent=msg||"✔ Salvo neste aparelho.";
+    prefsUI();render();
+  }
+  ["pref-nome","pref-meta","pref-foco"].forEach(function(id){
+    $(id).addEventListener("change",function(){salvarPrefsUI()})});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-tema-op]"),function(b){
+    b.addEventListener("click",function(){SEDU.salvarPrefs({tema:b.dataset.temaOp});
+      salvarPrefsUI("✔ Tema salvo: "+b.textContent.trim())})});
+
+  /* ---------- início: continuar onde parou ---------- */
+  $("reiniciar").addEventListener("click",function(){
+    sessao=SEDU.novaSessao(+$("dia").value);$("continuar").hidden=true;render()});
+  $("dia").addEventListener("change",function(){
+    sessao=SEDU.novaSessao(+$("dia").value);$("continuar").hidden=true;render()});
+
+  fetch("dados.json",{cache:"no-cache"}).then(function(r){
+    if(!r.ok)throw new Error(r.status);return r.json();
+  }).then(function(json){
+    dados=json;
+    $("dia").innerHTML=dados.dias.map(function(d){
+      return '<option value="'+d.dia+'">Dia '+d.dia+" — "+esc(d.tema)+"</option>"}).join("");
+    var params=new URLSearchParams(location.search), pedido=+params.get("dia");
+    if(pedido&&diaInfo(pedido)&&(!sessao||sessao.dia!==pedido))sessao=SEDU.novaSessao(pedido);
+    if(!sessao)sessao=SEDU.novaSessao(proximoDia());
+    if(sessao&&!sessao.concluida&&SEDU.progressoSessao(sessao)>0){
+      var d=diaInfo(sessao.dia);
+      $("continuar").hidden=false;
+      $("continuar").innerHTML="⏸ <strong>Continuando de onde parou:</strong> sessão do Dia "+sessao.dia+
+        (d?" ("+esc(d.tema)+")":"")+", "+SEDU.progressoSessao(sessao)+"% feita. "+
+        "Para começar outra, escolha o dia acima ou toque em Reiniciar.";
+    }
+    prefsUI();render();
+  }).catch(function(){
+    $("subtitulo").textContent="Não consegui carregar a lista de dias agora. Confira a conexão e atualize a página.";
+    prefsUI();cabecalho();
+  });
+})();
+</script>
+</body>
+</html>

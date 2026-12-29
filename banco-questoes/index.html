@@ -57,5 +57,4 @@ function aplicar(reset){if(reset)limite=20;
 function mostrarMais(){limite+=20; render();}
 function modoProva(){prova=!prova; alert(prova?'Modo prova ligado: gabarito escondido até desligar.':'Correção liberada.'); render();}
 function verErros(){prova=false; limite=20; filtradas=Q.filter(x=>respostas[x.id]&&!respostas[x.id].acertou); render();}
-aplicar(true);
-</script><script src="../assets/educa.js" data-base="../" defer></script></body></html>
+aplicar(true); if(new URLSearchParams(location.search).get('erros'))verErros(); </script><script src="../assets/educa.js" data-base="../" defer></script></body></html>
