@@ -6,7 +6,7 @@
 <meta name="description" content="Sessão guiada SEDU-ES: revisão, Pomodoro, questões, gabarito e conclusão num fluxo só, com progresso salvo neste aparelho.">
 <meta name="theme-color" content="#0b7a43">
 <title>Sessão guiada — SEDU-ES Matemática</title>
-<link rel="stylesheet" href="assets/educa.css">
+<script src="assets/tema.js"></script><link rel="stylesheet" href="assets/educa.css">
 <script src="assets/sedu-core.js"></script>
 <script src="assets/pomodoro-global.js"></script>
 <style>
@@ -94,7 +94,7 @@ html[data-tema="escuro"] .aviso{background:#2a230d;color:#f0d98a;border-color:#5
 
   <section class="card" style="margin-top:22px" aria-label="Personalização">
     <h2 style="margin-top:0">⚙️ Do seu jeito</h2>
-    <p style="color:var(--muted)">Nome, meta diária e tema ficam salvos neste aparelho e valem para o site inteiro.</p>
+    <p style="color:var(--muted)">Nome, meta diária, tema e fonte ficam salvos neste aparelho e valem para o site inteiro. Use também o botão 🎨 no topo de qualquer página.</p>
     <div class="prefs">
       <div><label for="pref-nome">Como te chamo</label>
         <input id="pref-nome" type="text" placeholder="Ex.: Esmael" autocomplete="name"></div>
@@ -102,12 +102,26 @@ html[data-tema="escuro"] .aviso{background:#2a230d;color:#f0d98a;border-color:#5
         <input id="pref-meta" type="number" min="5" max="480" step="5"></div>
       <div><label for="pref-foco">Bloco de foco (min)</label>
         <input id="pref-foco" type="number" min="5" max="120" step="5"></div>
-      <div><label>Tema</label>
+      <div><label for="pref-familia">Tema para descansar a vista</label>
+        <select id="pref-familia">
+          <option value="educa">Educa verde</option>
+          <option value="sepia">Sépia papel</option>
+          <option value="azul">Azul calmo</option>
+          <option value="lavanda">Lavanda</option>
+          <option value="contraste">Alto contraste suave</option>
+        </select></div>
+      <div><label>Versão do tema</label>
         <div class="tema-opcoes" role="group" aria-label="Tema claro ou escuro">
           <button type="button" data-tema-op="claro">☀️ Claro</button>
           <button type="button" data-tema-op="escuro">🌙 Escuro</button>
           <button type="button" data-tema-op="auto">📱 Auto</button>
         </div></div>
+      <div><label for="pref-fonte">Tamanho da fonte</label>
+        <select id="pref-fonte">
+          <option value="100">Normal</option>
+          <option value="112">Grande · 112%</option>
+          <option value="125">Extra · 125%</option>
+        </select></div>
     </div>
     <p id="pref-ok" role="status" style="font-weight:800;color:var(--verde-escuro)"></p>
   </section>
@@ -250,21 +264,26 @@ html[data-tema="escuro"] .aviso{background:#2a230d;color:#f0d98a;border-color:#5
   function prefsUI(){
     var p=SEDU.prefs();
     $("pref-nome").value=p.nome;$("pref-meta").value=p.metaDiariaMin;$("pref-foco").value=p.focoMin;
+    $("pref-familia").value=p.temaFamilia||"educa";$("pref-fonte").value=String(p.fonteEscala||100);
     Array.prototype.forEach.call(document.querySelectorAll("[data-tema-op]"),function(b){
       b.setAttribute("aria-pressed",String(b.dataset.temaOp===p.tema))});
   }
   function salvarPrefsUI(msg){
     SEDU.salvarPrefs({nome:$("pref-nome").value.trim(),
       metaDiariaMin:Math.max(5,+$("pref-meta").value||60),
-      focoMin:Math.max(5,+$("pref-foco").value||25)});
+      focoMin:Math.max(5,+$("pref-foco").value||25),
+      temaFamilia:$("pref-familia").value,fonteEscala:+$("pref-fonte").value||100});
     $("pref-ok").textContent=msg||"✔ Salvo neste aparelho.";
     prefsUI();render();
   }
-  ["pref-nome","pref-meta","pref-foco"].forEach(function(id){
+  ["pref-nome","pref-meta","pref-foco","pref-familia","pref-fonte"].forEach(function(id){
     $(id).addEventListener("change",function(){salvarPrefsUI()})});
   Array.prototype.forEach.call(document.querySelectorAll("[data-tema-op]"),function(b){
     b.addEventListener("click",function(){SEDU.salvarPrefs({tema:b.dataset.temaOp});
       salvarPrefsUI("✔ Tema salvo: "+b.textContent.trim())})});
+
+  window.addEventListener("sedu:progresso-atualizado",function(e){
+    if(!e.detail||e.detail.chave==="sedu-prefs")prefsUI()});
 
   /* ---------- início: continuar onde parou ---------- */
   $("reiniciar").addEventListener("click",function(){
