@@ -213,7 +213,7 @@
   /* Pomodoro global: overlay persistente em todas as páginas */
   if(!window.PomoGlobal){
     var pg=document.createElement("script");
-    pg.src=base+"assets/pomodoro-global.js";
+    pg.src=base+"assets/pomodoro-global.js?v=20261229-temas2";
     document.body.appendChild(pg);
   }
   var foot=document.createElement("footer");
