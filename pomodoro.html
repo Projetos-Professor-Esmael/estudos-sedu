@@ -1,42 +1,67 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pomodoro SEDU — foco sem procrastinar</title><style>*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;margin:0;background:#eef6f0;color:#17301f}header{background:#0b6b3a;color:#fff;padding:20px}main{max-width:900px;margin:auto;padding:16px}.card{background:#fff;border:1px solid #cfe3d4;border-radius:14px;padding:16px;margin:14px 0}button{background:#0b6b3a;color:#fff;border:0;border-radius:9px;padding:11px 16px;font-weight:700;cursor:pointer;margin:4px}button.alt{background:#fff;color:#0b6b3a;border:1px solid #0b6b3a}input,select{padding:9px;border:1px solid #9db8a5;border-radius:8px;margin:4px}a{color:#0b6b3a}@media print{body{background:#fff}button,.no-print{display:none!important}.card{box-shadow:none;break-inside:avoid}@page{size:A4;margin:15mm}}
-#timer{font-size:4.5rem;font-weight:800;text-align:center}#phase{text-align:center;font-size:1.3rem}.bar{height:14px;background:#dcefe2;border-radius:99px;overflow:hidden}#fill{height:100%;background:#0b6b3a;width:0}</style><link rel="stylesheet" href="assets/educa.css"></head><body>
-<header><h1>🍅 Pomodoro SEDU</h1><p>Um bloco por vez. Celular longe, só a próxima tarefa.</p></header><main>
+#timer{font-size:4.5rem;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}#phase{text-align:center;font-size:1.3rem}.bar{height:14px;background:#dcefe2;border-radius:99px;overflow:hidden}#fill{height:100%;background:#0b6b3a;width:0;transition:width 1s linear}</style><link rel="stylesheet" href="assets/educa.css"></head><body>
+<header><h1>🍅 Pomodoro SEDU</h1><p>Um bloco por vez. O tempo continua contando no canto da tela em qualquer página do site — navegue, imprima, estude no papel.</p></header><main>
 <section class="card"><div id="phase">Pronto para focar</div><div id="timer">25:00</div><div class="bar"><div id="fill"></div></div>
 <p style="text-align:center"><button onclick="preset(25,5)">25/5</button><button onclick="preset(50,10)">50/10</button><button onclick="preset(15,3)">15/3 leve</button></p>
 <p class="no-print">Personalizado: foco <input id="focusMin" type="number" min="1" max="120" value="25"> min · pausa <input id="breakMin" type="number" min="1" max="60" value="5"> min · ciclos <input id="cycles" type="number" min="1" max="12" value="2"></p>
-<p class="no-print"><label><input type="checkbox" id="sound" checked> som</label> <label><input type="checkbox" id="vibrate" checked> vibração</label></p>
+<p class="no-print"><label><input type="checkbox" id="sound" checked> som do alarme</label> <label><input type="checkbox" id="vibrate" checked> vibração</label> <label><input type="checkbox" id="notif"> notificação</label>
+<label>batida <select id="bpm"><option value="0">mudo</option><option value="40">40 bpm</option><option value="60">60 bpm</option><option value="80">80 bpm</option><option value="100">100 bpm</option></select></label></p>
 <p style="text-align:center"><button onclick="startPause()" id="startBtn">▶ Começar foco</button><button class="alt" onclick="reset()">↺ Zerar</button><button class="alt" onclick="skip()">⏭ Pular fase</button></p>
-<p id="status"></p></section>
+<p id="status"></p>
+<p class="no-print">⏱️ Ao começar, um mini timer fica no canto inferior de <strong>todas as páginas</strong>: pode ir às questões, imprimir e fazer no papel que ele continua contando, com batida suave para perceber o tempo e alarme no fim. Pausar, retomar e zerar funcionam de qualquer página.</p></section>
 <section class="card"><h2>🎯 Antes de começar (30 segundos)</h2><ol><li>Abra a <a href="plano.html">próxima tarefa no planejador</a>.</li><li>Escolha só o primeiro bloco: revisão ou questões.</li><li>Se bater vontade de fugir, anote e volte — só até o timer tocar.</li></ol>
 <p><a href="sessao.html"><strong>▶ Sessão guiada</strong></a> · <a href="flashcards.html">Flashcards</a> · <a href="banco-questoes/index.html">Banco</a> · <a href="painel.html">Painel</a> · <a href="index.html">Índice</a></p></section>
 <section class="card"><h2>📈 Sessões neste aparelho</h2><p id="history"></p><button class="alt no-print" onclick="clearHistory()">Limpar registro</button> <button class="alt" onclick="window.print()">🖨️ Imprimir A4</button></section>
-</main><script>
-let focus=25,pause=5,totalCycles=2,cycle=1,phase='foco',remaining=25*60,total=25*60,timer=null,running=false;
-let sessions=JSON.parse(localStorage.getItem('sedu-pomodoro-sessoes')||'[]');
-function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
-function render(){document.getElementById('timer').textContent=fmt(remaining);document.title=fmt(remaining)+' · '+(phase==='foco'?'Foco':'Pausa')+' SEDU';
-document.getElementById('phase').textContent=(phase==='foco'?'🎯 Foco':'☕ Pausa')+' · ciclo '+cycle+'/'+totalCycles;
-document.getElementById('fill').style.width=((total-remaining)/total*100)+'%';
-document.getElementById('startBtn').textContent=running?'⏸ Pausar':'▶ Começar '+(phase==='foco'?'foco':'pausa');
-let today=new Date().toISOString().slice(0,10),td=sessions.filter(x=>x.date===today);
-document.getElementById('history').textContent=sessions.length?('Hoje: '+td.length+' bloco(s) de foco · total registrado: '+sessions.length+' bloco(s), '+sessions.reduce((a,x)=>a+x.minutes,0)+' min.'):'Nenhuma sessão registrada ainda. O primeiro bloco conta.';}
-function preset(f,p){document.getElementById('focusMin').value=f;document.getElementById('breakMin').value=p;reset()}
-function readSettings(){focus=Math.max(1,+document.getElementById('focusMin').value||25);pause=Math.max(1,+document.getElementById('breakMin').value||5);totalCycles=Math.max(1,+document.getElementById('cycles').value||1)}
-function reset(){clearInterval(timer);running=false;readSettings();cycle=1;phase='foco';remaining=total=focus*60;document.getElementById('status').textContent='';render()}
-function beep(){if(document.getElementById('vibrate').checked&&navigator.vibrate)navigator.vibrate([200,100,200]);
-if(document.getElementById('sound').checked){try{let ctx=new(window.AudioContext||window.webkitAudioContext)(),o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=880;g.gain.value=.15;o.start();o.stop(ctx.currentTime+.6)}catch(e){}}}
-function finishPhase(){beep();if(phase==='foco'){sessions.push({date:new Date().toISOString().slice(0,10),minutes:focus,at:new Date().toISOString()});localStorage.setItem('sedu-pomodoro-sessoes',JSON.stringify(sessions));
-if(cycle>=totalCycles){running=false;clearInterval(timer);document.getElementById('status').textContent='🎉 Ciclos concluídos. Registre o placar e descanse.';remaining=0;render();return}
-phase='pausa';remaining=total=pause*60;document.getElementById('status').textContent='Bloco feito ✅ Pausa de verdade: levante, água, longe da tela.';}
-else{cycle++;phase='foco';remaining=total=focus*60;document.getElementById('status').textContent='Pausa acabou. Próximo bloco, sem negociar.';}render()}
-function tick(){remaining--;if(remaining<=0)finishPhase();else render()}
-function startPause(){if(running){clearInterval(timer);running=false;render();return}readSettings();if(remaining<=0)reset();running=true;timer=setInterval(tick,1000);render()}
-function skip(){finishPhase()}
-function clearHistory(){sessions=[];localStorage.removeItem('sedu-pomodoro-sessoes');render()}
-try{var _p=JSON.parse(localStorage.getItem('sedu-prefs')||'{}');
-if(_p.focoMin){document.getElementById('focusMin').value=_p.focoMin;focus=_p.focoMin;remaining=total=focus*60}
-var _meta=_p.metaDiariaMin||60,_hoje=new Date().toISOString().slice(0,10);
-var _min=sessions.filter(x=>x.date===_hoje).reduce((a,x)=>a+x.minutes,0);
-document.getElementById('status').textContent='🎯 Meta de hoje: '+_min+'/'+_meta+' min ('+Math.min(100,Math.round(_min/_meta*100))+'%). Ajuste nome, meta e tema na sessão guiada.';}catch(e){}
-render();
+</main><script src="assets/pomodoro-global.js"></script><script>
+/* Página do Pomodoro ligada ao motor global (assets/pomodoro-global.js):
+   o mesmo timer do overlay — sair daqui não zera nada. */
+var $=function(id){return document.getElementById(id)};
+function sessions(){try{return JSON.parse(localStorage.getItem('sedu-pomodoro-sessoes')||'[]')}catch(e){return[]}}
+function settings(){return{focoMin:Math.max(1,+$('focusMin').value||25),
+  pausaMin:Math.max(1,+$('breakMin').value||5),
+  ciclos:Math.max(1,+$('cycles').value||1),origem:'pomodoro'}}
+function preset(f,p){$('focusMin').value=f;$('breakMin').value=p;
+  PomoGlobal.iniciar(settings())}
+function startPause(){var e=PomoGlobal.estado();
+  if(!e||e.concluido)PomoGlobal.iniciar(settings());
+  else PomoGlobal.alternar()}
+function reset(){PomoGlobal.zerar()}
+function skip(){PomoGlobal.pular()}
+function clearHistory(){localStorage.removeItem('sedu-pomodoro-sessoes');render(PomoGlobal.estado(),PomoGlobal.restante())}
+function metaTexto(){try{var p=JSON.parse(localStorage.getItem('sedu-prefs')||'{}');
+  var meta=p.metaDiariaMin||60,hoje=new Date().toISOString().slice(0,10);
+  var min=sessions().filter(function(x){return x.date===hoje}).reduce(function(a,x){return a+x.minutes},0);
+  return '🎯 Meta de hoje: '+min+'/'+meta+' min ('+Math.min(100,Math.round(min/meta*100))+'%).'}catch(e){return ''}}
+function render(e,rest){
+  var s=sessions(),hoje=new Date().toISOString().slice(0,10),td=s.filter(function(x){return x.date===hoje});
+  $('history').textContent=s.length?('Hoje: '+td.length+' bloco(s) de foco · total registrado: '+s.length+' bloco(s), '+s.reduce(function(a,x){return a+x.minutes},0)+' min.'):'Nenhuma sessão registrada ainda. O primeiro bloco conta.';
+  if(!e){$('timer').textContent=PomoGlobal.fmt(settings().focoMin*60);
+    $('phase').textContent='Pronto para focar';$('fill').style.width='0%';
+    $('startBtn').textContent='▶ Começar foco';$('status').textContent=metaTexto();return}
+  $('timer').textContent=PomoGlobal.fmt(rest);
+  $('phase').textContent=e.concluido?'🎉 Ciclos concluídos':
+    (e.fase==='foco'?'🎯 Foco':'☕ Pausa')+' · ciclo '+e.ciclo+'/'+e.totalCiclos+(e.rodando?'':' · pausado');
+  $('fill').style.width=(e.duracao?Math.min(100,(e.duracao-rest)/e.duracao*100):100)+'%';
+  $('startBtn').textContent=e.concluido?'▶ Novo bloco':(e.rodando?'⏸ Pausar':'▶ Retomar '+(e.fase==='foco'?'foco':'pausa'));
+  $('status').textContent=(e.mensagem?e.mensagem+' ':'')+metaTexto();
+  if(document.activeElement!==$('focusMin'))$('focusMin').value=e.focoMin;
+  if(document.activeElement!==$('breakMin'))$('breakMin').value=e.pausaMin;
+  if(document.activeElement!==$('cycles'))$('cycles').value=e.totalCiclos;
+}
+/* Preferências de som/vibração/notificação/batida: as mesmas do overlay */
+(function(){var p=PomoGlobal.prefs();
+  $('sound').checked=p.som;$('vibrate').checked=p.vibrar;$('notif').checked=p.notif;
+  $('bpm').value=String(p.bpm);
+  if(!$('focusMin').value||!PomoGlobal.estado())$('focusMin').value=p.focoMin;
+  $('sound').addEventListener('change',function(){PomoGlobal.salvarPrefs({pomoSom:this.checked})});
+  $('vibrate').addEventListener('change',function(){PomoGlobal.salvarPrefs({pomoVibrar:this.checked})});
+  $('bpm').addEventListener('change',function(){PomoGlobal.salvarPrefs({pomoBpm:+this.value})});
+  $('notif').addEventListener('change',function(){var c=this;
+    if(c.checked&&'Notification'in window&&Notification.permission==='default')
+      Notification.requestPermission().then(function(r){c.checked=r==='granted';
+        PomoGlobal.salvarPrefs({pomoNotif:c.checked})});
+    else{PomoGlobal.salvarPrefs({pomoNotif:c.checked&&'Notification'in window&&Notification.permission==='granted'});
+      c.checked=PomoGlobal.prefs().notif}});
+})();
+PomoGlobal.onChange(render);
 </script><script src="assets/educa.js" data-base="" defer></script></body></html>

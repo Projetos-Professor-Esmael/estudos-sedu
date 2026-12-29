@@ -46,6 +46,12 @@
   });
   var main=document.querySelector("main")||document.body;
   if(!main.id) main.id="conteudo";
+  /* Pomodoro global: overlay persistente em todas as páginas */
+  if(!window.PomoGlobal){
+    var pg=document.createElement("script");
+    pg.src=base+"assets/pomodoro-global.js";
+    document.body.appendChild(pg);
+  }
   var foot=document.createElement("footer");
   foot.className="educa-footer";
   foot.innerHTML="Material original de estudo · questões estilo FCC · <a href=\""+base+"sessao.html\">sessão guiada</a> · <a href=\""+base+"index.html\">voltar ao início</a>";

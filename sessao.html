@@ -8,6 +8,7 @@
 <title>Sessão guiada — SEDU-ES Matemática</title>
 <link rel="stylesheet" href="assets/educa.css">
 <script src="assets/sedu-core.js"></script>
+<script src="assets/pomodoro-global.js"></script>
 <style>
 main{max-width:880px;margin:auto;padding:20px 16px 56px}
 .hero-s{background:linear-gradient(135deg,#064e2a,#0b7a43 55%,#12a15c);color:#fff;border-radius:24px;
@@ -148,7 +149,7 @@ html[data-tema="escuro"] .aviso{background:#2a230d;color:#f0d98a;border-color:#5
       '<div class="timer-acoes"><button type="button" id="timer-btn">▶ Começar foco</button>'+
       '<button type="button" class="alt" id="timer-zerar">↺ Zerar</button>'+
       '<a href="pomodoro.html" style="align-self:center;font-weight:800">Pomodoro completo →</a></div>'+
-      '<p style="color:var(--muted);margin-bottom:0">Ao terminar, o bloco entra sozinho na sua meta diária e no histórico do Pomodoro.</p>';
+      '<p style="color:var(--muted);margin-bottom:0">Pode sair desta página: o tempo continua no canto da tela, com alarme no fim, e o bloco entra sozinho na meta diária.</p>';
     if(p.id==="questoes")return d&&d.href
       ? '<div class="acoes"><a class="principal" href="'+esc(d.href)+'">📝 Abrir o simulado</a></div>'
       : '<div class="acoes"><a class="principal" href="'+d.pasta+'/questoes.html">📝 Questões do Dia '+d.dia+'</a>'+
@@ -218,29 +219,31 @@ html[data-tema="escuro"] .aviso{background:#2a230d;color:#f0d98a;border-color:#5
     });
   }
 
-  /* ---------- timer de foco integrado ---------- */
-  var timer=null,restante=0;
-  function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+  /* ---------- timer de foco: motor global (não zera ao navegar) ---------- */
   function ligarTimer(){
-    var btn=$("timer-btn");if(!btn)return;
-    var total=SEDU.prefs().focoMin*60;restante=total;
-    function mostra(){$("timer").textContent=fmt(restante);
-      document.title=fmt(restante)+" · Foco SEDU"}
+    var btn=$("timer-btn");if(!btn||!window.PomoGlobal)return;
+    function mostra(e,rest){
+      if(!$("timer"))return;
+      if(!e){$("timer").textContent=fmt(SEDU.prefs().focoMin*60);
+        $("timer-rot").textContent="Bloco de "+SEDU.prefs().focoMin+" min — celular longe";
+        btn.textContent="▶ Começar foco";return}
+      $("timer").textContent=fmt(rest);
+      $("timer-rot").textContent=e.concluido
+        ?"🎉 Bloco concluído e registrado na meta de hoje"
+        :(e.fase==="pausa"?"☕ Pausa — levante, água, longe da tela"
+          :"🎯 Foco · ciclo "+e.ciclo+"/"+e.totalCiclos+(e.rodando?" · continua no canto em qualquer página":" · pausado"));
+      btn.textContent=e.concluido?"▶ Novo bloco":(e.rodando?"⏸ Pausar":"▶ Continuar foco");
+      if(e.concluido)cabecalho();
+    }
     btn.addEventListener("click",function(){
-      if(timer){clearInterval(timer);timer=null;btn.textContent="▶ Continuar foco";return}
-      btn.textContent="⏸ Pausar";
-      timer=setInterval(function(){restante--;mostra();
-        if(restante<=0){clearInterval(timer);timer=null;
-          SEDU.registrarPomodoro(SEDU.prefs().focoMin);
-          if(navigator.vibrate)navigator.vibrate([200,100,200]);
-          $("timer-rot").textContent="🎉 Bloco concluído e registrado na meta de hoje";
-          btn.textContent="▶ Novo bloco";restante=total;cabecalho();
-          document.title="Sessão guiada — SEDU-ES Matemática";
-        }},1000);
+      var e=PomoGlobal.estado();
+      if(!e||e.concluido)PomoGlobal.iniciar({focoMin:SEDU.prefs().focoMin,pausaMin:5,ciclos:1,origem:"sessao"});
+      else PomoGlobal.alternar();
     });
-    $("timer-zerar").addEventListener("click",function(){
-      clearInterval(timer);timer=null;restante=total;mostra();btn.textContent="▶ Começar foco"});
-    mostra();
+    $("timer-zerar").addEventListener("click",function(){PomoGlobal.zerar()});
+    if(!ligarTimer.ligado){ligarTimer.ligado=true;
+      PomoGlobal.onChange(function(e,rest){mostra(e,rest)})}
+    mostra(PomoGlobal.estado(),PomoGlobal.restante());
   }
 
   /* ---------- personalização ---------- */

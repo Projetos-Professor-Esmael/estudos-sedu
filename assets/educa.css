@@ -110,3 +110,41 @@ html[data-tema="escuro"] ::selection{background:#1d5c38}
 .educa-tema:hover{background:var(--verde-claro)!important;transform:none}
 @media print{html[data-tema="escuro"] body{background:#fff!important;color:#000!important}
   html[data-tema="escuro"] .card,html[data-tema="escuro"] .q{background:#fff!important;color:#000!important}}
+
+/* Pomodoro global: mini overlay no canto (assets/pomodoro-global.js) */
+.pomo-overlay{position:fixed;left:14px;bottom:14px;z-index:70;max-width:min(320px,calc(100vw - 28px));
+  font-family:inherit}
+.pomo-mini{border-radius:999px!important;box-shadow:var(--sombra);padding:11px 16px!important}
+.pomo-pill{display:flex;align-items:center;gap:9px;background:var(--card);color:var(--tinta);
+  border:1.5px solid var(--linha);border-radius:999px;padding:7px 8px 7px 14px;box-shadow:var(--sombra)}
+.pomo-pill button{min-height:40px;min-width:40px;padding:7px 11px!important;border-radius:999px!important}
+.pomo-tempo{font-size:1.25rem;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.pomo-rotulo{color:var(--muted);font-size:.82rem;font-weight:700;white-space:nowrap}
+.pomo-dot{width:11px;height:11px;border-radius:50%;background:var(--dourado);flex:none;opacity:.35}
+.pomo-pill.rodando .pomo-dot{background:var(--verde);opacity:1}
+.pomo-pill.pausa .pomo-dot{background:var(--dourado)}
+.pomo-dot.pulsa{animation:pomo-pulso .45s ease-out}
+@keyframes pomo-pulso{0%{transform:scale(1.9);box-shadow:0 0 0 6px rgba(11,122,67,.25)}100%{transform:scale(1);box-shadow:none}}
+.pomo-barra{height:5px;background:var(--verde-claro);border-radius:99px;margin:6px 10px 0;overflow:hidden}
+.pomo-barra span{display:block;height:100%;background:var(--verde);border-radius:99px;transition:width 1s linear}
+.pomo-painel{background:var(--card);color:var(--tinta);border:1.5px solid var(--linha);
+  border-radius:16px;box-shadow:var(--sombra);padding:14px 16px;margin-top:8px}
+.pomo-painel p{margin:8px 0}
+.pomo-msg{font-weight:700}
+.pomo-acoes,.pomo-presets{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pomo-acoes button,.pomo-presets button{min-height:42px;padding:9px 13px!important}
+.pomo-campo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.92rem}
+.pomo-campo select{min-height:42px}
+.pomo-toggles{display:flex;gap:14px;flex-wrap:wrap;font-weight:600}
+.pomo-toggles label{display:flex;gap:6px;align-items:center;min-height:40px}
+.pomo-toggles input{width:20px;height:20px;min-height:0}
+.pomo-link{font-size:.88rem}.pomo-link span{color:var(--muted)}
+.pomo-overlay.pomo-alarme .pomo-pill{animation:pomo-alarme .5s ease-in-out 6;border-color:var(--dourado)}
+@keyframes pomo-alarme{50%{transform:scale(1.06);background:var(--verde-claro)}}
+@media (max-width:640px){
+  .pomo-overlay{left:10px;bottom:10px}
+  .pomo-rotulo{display:none}
+  .pomo-tempo{font-size:1.1rem}
+}
+@media (prefers-reduced-motion:reduce){.pomo-dot.pulsa,.pomo-overlay.pomo-alarme .pomo-pill{animation:none}}
+@media print{.pomo-overlay{display:none!important}}
