@@ -41,7 +41,7 @@
     if(mq.addEventListener)mq.addEventListener("change",function(){aplicarTema();rotuloTema();renderTemaUI()})}
 
   var links=[
-    ["▶ Sessão","sessao.html"],["Início","index.html"],["Planejador","plano.html"],["Painel","painel.html"],
+    ["🎯 Hoje","index.html#hoje-sem-procrastinar"],["▶ Sessão","sessao.html"],["Início","index.html"],["Planejador","plano.html"],["Painel","painel.html"],
     ["Banco","banco-questoes/index.html"],["Flashcards","flashcards.html"],["Pomodoro","pomodoro.html"]
   ];
   function current(href){
@@ -127,7 +127,7 @@
      neste aparelho e pode ser baixado/restaurado como JSON. */
   var CHAVES_BACKUP=["sedu-banco-resp","sedu-dias-concluidos","sedu-flashcards-progresso",
     "sedu-pomodoro-sessoes","sedu-pomodoro-estado","sedu-prefs","sedu-sessao",
-    "plano-sedu-horas","plano-sedu-prototipo","painel-sedu-trava"];
+    "plano-sedu-horas","plano-sedu-prototipo","painel-sedu-trava","sedu-foco"];
   function chavesProgresso(){
     var achadas={};
     CHAVES_BACKUP.forEach(function(k){achadas[k]=true});
@@ -210,12 +210,21 @@
   });
   var main=document.querySelector("main")||document.body;
   if(!main.id) main.id="conteudo";
-  /* Pomodoro global: overlay persistente em todas as páginas */
-  if(!window.PomoGlobal){
-    var pg=document.createElement("script");
-    pg.src=base+"assets/pomodoro-global.js?v=20261229-temas2";
-    document.body.appendChild(pg);
+  /* Pomodoro global + anti-procrastinação em todas as páginas.
+     Ordem: core (se a página ainda não carregou) -> Pomodoro -> foco. */
+  function carregar(src,pronto){
+    var el=document.createElement("script");el.src=base+src;
+    el.onload=pronto||function(){};document.body.appendChild(el);
   }
+  function carregarFoco(){
+    if(!window.SEDUFocoUI)carregar("assets/anti-procrastinacao.js?v=20261229-foco1");
+  }
+  function carregarPomo(){
+    if(window.PomoGlobal)carregarFoco();
+    else carregar("assets/pomodoro-global.js?v=20261229-foco1",carregarFoco);
+  }
+  if(window.SEDU&&window.SEDU.foco)carregarPomo();
+  else carregar("assets/sedu-core.js?v=20261229-foco1",carregarPomo);
   var foot=document.createElement("footer");
   foot.className="educa-footer";
   foot.innerHTML="Material original de estudo · questões estilo FCC · <a href=\""+base+"sessao.html\">sessão guiada</a> · <a href=\""+base+"painel.html\">painel</a> · progresso salvo neste aparelho, com backup JSON no botão 💾";
