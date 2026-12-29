@@ -148,3 +148,63 @@ html[data-tema="escuro"] ::selection{background:#1d5c38}
 }
 @media (prefers-reduced-motion:reduce){.pomo-dot.pulsa,.pomo-overlay.pomo-alarme .pomo-pill{animation:none}}
 @media print{.pomo-overlay{display:none!important}}
+
+
+/* Gabaritos/comentários: fundo e texto sempre combinados (claro e escuro).
+   Corrige faixas claras com texto branco herdado do tema escuro. */
+.coment,.comentario,#back,.contexto,.texto,.aviso{
+  background:#fff8dc!important;color:#24351f!important;border:1px solid #e4cf7a}
+.coment small,.comentario small,#back small{color:#52665a!important}
+.contexto,.texto,#back{background:#eef7f0!important;border-color:#b9d8c2}
+.comentario.erro{background:#fdf0ee!important;border-color:#e5aaa2;color:#5f211a!important}
+.tag,.bloco{background:#e7f6ec!important;color:#075c31!important}
+.alt,label.alt,button.alt,button.secundario{background:#fff!important;color:#17301f!important}
+.alt.sel,label.alt.marcada{background:#e7f6ec!important;color:#075c31!important}
+.alt.ok,label.alt.certa,.correta{background:#dff5e3!important;color:#075c31!important}
+.alt.err,label.alt.errada,.errada{background:#fde2e2!important;color:#7b1d14!important}
+html[data-tema="escuro"] .coment,html[data-tema="escuro"] .comentario{
+  background:#2b270f!important;color:#fff3c4!important;border-color:#6b5a16}
+html[data-tema="escuro"] .coment small,html[data-tema="escuro"] .comentario small,
+html[data-tema="escuro"] #back small{color:#d8c98a!important}
+html[data-tema="escuro"] .contexto,html[data-tema="escuro"] .texto,
+html[data-tema="escuro"] #back{background:#173a26!important;color:#e8f3ec!important;border-color:#2d6b45}
+html[data-tema="escuro"] .comentario.erro{background:#3a1a16!important;color:#ffc9c0!important;border-color:#7a3428}
+html[data-tema="escuro"] .tag,html[data-tema="escuro"] .bloco{
+  background:#173a26!important;color:#9be7b6!important}
+html[data-tema="escuro"] .alt,html[data-tema="escuro"] label.alt,
+html[data-tema="escuro"] button.alt,html[data-tema="escuro"] button.secundario{
+  background:#10251a!important;color:#e8f3ec!important;border-color:#2d6b45!important}
+html[data-tema="escuro"] .alt.sel,html[data-tema="escuro"] label.alt.marcada{
+  background:#173a26!important;color:#b9f2cd!important}
+html[data-tema="escuro"] .alt.ok,html[data-tema="escuro"] label.alt.certa,
+html[data-tema="escuro"] .correta{background:#173a26!important;color:#b9f2cd!important}
+html[data-tema="escuro"] .alt.err,html[data-tema="escuro"] label.alt.errada,
+html[data-tema="escuro"] .errada{background:#3a1a16!important;color:#ffc9c0!important}
+html[data-tema="escuro"] .aviso{background:#2b270f!important;color:#fff3c4!important;border-color:#6b5a16}
+html[data-tema="escuro"] small{color:var(--muted)}
+.anotacao{display:grid;gap:6px;margin-top:14px;font-weight:700}
+.anotacao input{width:100%}
+.salvo-status{color:var(--verde-escuro);font-size:.86rem;font-weight:700;min-height:1.3em}
+.sync-box{border-left:6px solid var(--dourado)!important}
+.sync-box p{margin:.45rem 0}
+
+/* Backup/restauração global (assets/educa.js) */
+.educa-backup-btn{background:transparent!important;color:var(--muted)!important;
+  border:1.5px solid var(--linha)!important;border-radius:999px!important;padding:8px 12px!important;
+  min-height:42px;font-size:.9rem;line-height:1;white-space:nowrap}
+.educa-backup-btn:hover{background:var(--verde-claro)!important;transform:none}
+.sedu-backup{border:1px solid var(--linha);border-radius:20px;background:var(--card);color:var(--tinta);
+  max-width:min(620px,calc(100vw - 28px));padding:0;box-shadow:var(--sombra)}
+.sedu-backup::backdrop{background:rgba(0,0,0,.55)}
+.sedu-backup .box{padding:22px}
+.sedu-backup h2{margin-top:0}
+.sedu-backup .acoes{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.sedu-backup .alerta{background:#fff8dc;color:#4d3d00;border:1px solid #e4cf7a;border-radius:12px;padding:12px}
+html[data-tema="escuro"] .sedu-backup .alerta{background:#2b270f;color:#fff3c4;border-color:#6b5a16}
+.sedu-backup .status{font-weight:800;color:var(--verde-escuro)}
+@media print{
+  .sedu-backup,.educa-backup-btn,.salvo-status{display:none!important}
+  .coment,.comentario,#back,.contexto,.texto,.aviso,.tag,.bloco,.alt,label.alt{
+    background:#fff!important;color:#000!important;border-color:#999!important}
+  .coment small,.comentario small,small{color:#333!important}
+}

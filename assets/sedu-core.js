@@ -6,7 +6,11 @@
   var K={prefs:"sedu-prefs",sessao:"sedu-sessao",feitos:"sedu-dias-concluidos",
          banco:"sedu-banco-resp",flash:"sedu-flashcards-progresso",pomo:"sedu-pomodoro-sessoes"};
   function ler(k,padrao){try{var v=JSON.parse(localStorage.getItem(k));return v==null?padrao:v}catch(e){return padrao}}
-  function gravar(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  function gravar(k,v){try{localStorage.setItem(k,JSON.stringify(v));
+      window.dispatchEvent(new CustomEvent("sedu:progresso-atualizado",{detail:{chave:k}}));
+      if(window.BroadcastChannel){var bc=new BroadcastChannel("sedu-progresso");
+        bc.postMessage({chave:k,quando:Date.now()});bc.close()}
+    }catch(e){}}
   function hoje(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 
   /* ---------- Personalização ---------- */
@@ -31,10 +35,13 @@
   function diasConcluidos(){return ler(K.feitos,{})}
   function marcarDia(dia,feito){var f=diasConcluidos();f[dia]=!!feito;gravar(K.feitos,f);return f}
   function respostasBanco(){return ler(K.banco,{})}
-  function statsBanco(){var r=respostasBanco(),ids=Object.keys(r),acertos=0,erros=[];
-    ids.forEach(function(id){if(r[id]&&r[id].acertou)acertos++;else if(r[id]&&r[id].letra)erros.push(id)});
-    return{respondidas:ids.length,acertos:acertos,erros:erros,
-           pct:ids.length?Math.round(acertos/ids.length*100):null}}
+  function statsBanco(){var r=respostasBanco(),respondidas=0,acertos=0,erros=[],anotacoes=0;
+    Object.keys(r).forEach(function(id){var x=r[id]||{};
+      if(x.nota&&String(x.nota).trim())anotacoes++;
+      if(!x.letra)return;respondidas++;
+      if(x.acertou)acertos++;else erros.push(id)});
+    return{respondidas:respondidas,acertos:acertos,erros:erros,anotacoes:anotacoes,
+           pct:respondidas?Math.round(acertos/respondidas*100):null}}
   function flashcardsVencidos(){var p=ler(K.flash,{}),h=hoje(),n=0,total=0;
     Object.keys(p).forEach(function(id){total++;if(!p[id].due||p[id].due<=h)n++});
     return{vencidos:n,registrados:total}}
@@ -69,7 +76,7 @@
 
   window.SEDU={K:K,hoje:hoje,prefs:prefs,salvarPrefs:salvarPrefs,aplicarTema:aplicarTema,
     temaEfetivo:temaEfetivo,saudacao:saudacao,diasConcluidos:diasConcluidos,marcarDia:marcarDia,
-    statsBanco:statsBanco,flashcardsVencidos:flashcardsVencidos,pomodoroHoje:pomodoroHoje,
+    respostasBanco:respostasBanco,statsBanco:statsBanco,flashcardsVencidos:flashcardsVencidos,pomodoroHoje:pomodoroHoje,
     registrarPomodoro:registrarPomodoro,PASSOS:PASSOS,sessao:sessao,salvarSessao:salvarSessao,
     novaSessao:novaSessao,limparSessao:limparSessao,progressoSessao:progressoSessao};
 })();

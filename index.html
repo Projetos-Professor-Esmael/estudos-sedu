@@ -156,10 +156,11 @@ p.secao-sub{color:var(--muted);margin:0 0 16px}
   }
   function stats(){
     var resp={}; try{resp=JSON.parse(localStorage.getItem("sedu-banco-resp")||"{}")}catch(e){}
-    var ids=Object.keys(resp), acertos=0;
-    ids.forEach(function(id){var r=resp[id]; if(r&&(r.correta===true||r.acertou===true||r.ok===true))acertos++});
-    document.getElementById("st-respondidas").textContent=ids.length;
-    document.getElementById("st-acerto").textContent=ids.length?Math.round(acertos/ids.length*100)+"%":"—";
+    var respondidas=0, acertos=0;
+    Object.keys(resp).forEach(function(id){var r=resp[id]; if(!r||!r.letra)return;
+      respondidas++; if(r.correta===true||r.acertou===true||r.ok===true)acertos++});
+    document.getElementById("st-respondidas").textContent=respondidas;
+    document.getElementById("st-acerto").textContent=respondidas?Math.round(acertos/respondidas*100)+"%":"—";
     if(!dados)return;
     var total=dados.dias.length, feitosN=dados.dias.filter(function(d){return feitos[d.dia]}).length;
     document.getElementById("st-dias").textContent=feitosN+" de "+total;
@@ -247,6 +248,13 @@ p.secao-sub{color:var(--muted);margin:0 0 16px}
       "Não consegui carregar a lista de dias agora. Confira a conexão e atualize a página — as ferramentas acima continuam acessíveis pelo menu.";
     stats();
   });
+  function atualizarAoVivo(){try{feitos=JSON.parse(localStorage.getItem(FEITOS)||"{}")}catch(e){}
+    stats();sessaoCard();if(dados){renderDias();proximo()}}
+  window.addEventListener("storage",function(e){if(!e.key||/^(sedu-|plano-sedu-|painel-sedu-)/.test(e.key))atualizarAoVivo()});
+  window.addEventListener("sedu:progresso-atualizado",atualizarAoVivo);
+  if(window.BroadcastChannel){try{var canal=new BroadcastChannel("sedu-progresso");
+    canal.onmessage=atualizarAoVivo}catch(e){}}
+  window.addEventListener("focus",atualizarAoVivo);
   stats(); sessaoCard();
 })();
 </script>
