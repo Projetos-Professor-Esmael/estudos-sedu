@@ -13,7 +13,7 @@ Abra só depois de responder às 20 questões cronometradas.
 
 **5. B** — Competência 9 — Empatia e cooperação.
 
-**6. A** — As cinco unidades temáticas do EF. A alternativa C traz os blocos dos antigos PCN — pegadinha clássica da FCC.
+**6. A** — As cinco unidades temáticas do EF. A alternativa A traz os blocos dos antigos PCN — pegadinha clássica da FCC.
 
 **7. D** — Probabilidade (eventos, espaço amostral) e Estatística (coleta, tabelas, gráficos, média) formam uma só unidade no EF.
 
@@ -46,4 +46,4 @@ Abra só depois de responder às 20 questões cronometradas.
 
 ## Gabarito rápido
 
-1-B · 2-C · 3-C · 4-A · 5-B · 6-A · 7-D · 8-B · 9-A · 10-B · 11-C · 12-B · 13-B · 14-B · 15-B · 16-B · 17-B · 18-B · 19-B · 20-B
+1-D · 2-C · 3-E · 4-A · 5-E · 6-B · 7-A · 8-E · 9-D · 10-A · 11-C · 12-D · 13-B · 14-E · 15-A · 16-D · 17-B · 18-C · 19-C · 20-B

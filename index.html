@@ -6,8 +6,8 @@
 <meta name="description" content="Material de estudo para o concurso SEDU-ES Matemática: questões originais estilo FCC, planejador, painel, banco de questões, flashcards e Pomodoro.">
 <meta name="theme-color" content="#0b7a43">
 <title>SEDU-ES Matemática — seu estudo de hoje</title>
-<script src="assets/tema.js?v=20261229-recompensa1"></script><link rel="stylesheet" href="assets/educa.css?v=20261229-recompensa1">
-<script src="assets/sedu-core.js?v=20261229-recompensa1"></script>
+<script src="assets/tema.js?v=20261229-melhorias1"></script><link rel="stylesheet" href="assets/educa.css?v=20261229-melhorias1">
+<script src="assets/sedu-core.js?v=20261229-melhorias1"></script>
 <style>
 .hero{background:linear-gradient(135deg,#064e2a,#0b7a43 55%,#12a15c);color:#fff;border-radius:0 0 32px 32px;
   padding:38px 20px 34px;position:relative;overflow:hidden}
@@ -87,6 +87,18 @@ p.secao-sub{color:var(--muted);margin:0 0 16px}
 </header>
 
 <main id="conteudo">
+  <section class="hoje" id="sessao-card" aria-label="Sessão guiada" style="margin-bottom:14px">
+    <div class="txt"><h3>▶ Sessão guiada</h3><p id="sessao-txt">Revisão → foco → questões → gabarito → fechar o dia, num fluxo só.</p></div>
+    <a id="sessao-link" href="sessao.html">Iniciar sessão →</a>
+  </section>
+
+  <section class="hoje" id="hoje" aria-label="Próximo passo">
+    <div class="txt"><h3>⏰ Seu próximo passo</h3><p id="hoje-txt">Carregando seu material…</p></div>
+    <a id="hoje-link" href="plano.html">Abrir planejador →</a>
+  </section>
+
+  <details class="mais-home" id="mais-home" open>
+    <summary>📊 Progresso, compromisso, ferramentas e dias de estudo</summary>
   <section class="stats" aria-label="Seu progresso neste aparelho">
     <div class="stat"><div class="num" id="st-dias">–</div><div class="rot">dias de estudo publicados</div>
       <div class="barra" role="progressbar" aria-label="Dias concluídos" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="st-barra-wrap"><i id="st-barra" style="width:0%"></i></div></div>
@@ -98,16 +110,6 @@ p.secao-sub{color:var(--muted);margin:0 0 16px}
   </section>
 
   <section class="card foco-card" id="hoje-sem-procrastinar" data-foco="hoje" aria-label="Compromisso do dia e anti-procrastinação"></section>
-
-  <section class="hoje" id="sessao-card" aria-label="Sessão guiada" style="margin-bottom:14px">
-    <div class="txt"><h3>▶ Sessão guiada</h3><p id="sessao-txt">Revisão → foco → questões → gabarito → fechar o dia, num fluxo só.</p></div>
-    <a id="sessao-link" href="sessao.html">Iniciar sessão →</a>
-  </section>
-
-  <section class="hoje" id="hoje" aria-label="Próximo passo">
-    <div class="txt"><h3>⏰ Seu próximo passo</h3><p id="hoje-txt">Carregando seu material…</p></div>
-    <a id="hoje-link" href="plano.html">Abrir planejador →</a>
-  </section>
 
   <h2 class="secao">🧰 Ferramentas</h2>
   <p class="secao-sub">Tudo o que você aprovou, num lugar só.</p>
@@ -122,10 +124,11 @@ p.secao-sub{color:var(--muted);margin:0 0 16px}
   </div>
   <section class="dias" id="dias" aria-live="polite"></section>
   <p class="vazio" id="vazio" hidden>Nenhum dia encontrado com esse filtro. Limpe a busca para ver tudo.</p>
+  </details>
 </main>
 
 <button class="btn-imprimir" onclick="window.print()">🖨️ Imprimir</button>
-<script src="assets/educa.js?v=20261229-recompensa1" data-base="" defer></script>
+<script src="assets/educa.js?v=20261229-melhorias1" data-base="" defer></script>
 <script>
 (function(){
   "use strict";
@@ -258,6 +261,9 @@ p.secao-sub{color:var(--muted);margin:0 0 16px}
     canal.onmessage=atualizarAoVivo}catch(e){}}
   window.addEventListener("focus",atualizarAoVivo);
   stats(); sessaoCard();
+  var mais=document.getElementById("mais-home");
+  if(mais&&window.matchMedia("(max-width:640px)").matches)mais.removeAttribute("open");
+  window.addEventListener("beforeprint",function(){if(mais)mais.setAttribute("open","")});
 })();
 </script>
 </body>

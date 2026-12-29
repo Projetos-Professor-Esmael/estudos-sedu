@@ -13,11 +13,11 @@ Quando a biblioteca da escola passou a abrir também no recreio, o número de em
 
 **1.** De acordo com o Texto I, a ideia central é que:
 
-(A) o recreio deveria ser usado somente para leitura silenciosa
-(B) a abertura da biblioteca no recreio aumentou os empréstimos, resultado visto como positivo, embora com cautela
-(C) os alunos passaram a ler livros mais longos depois da mudança de horário
-(D) a estante de novidades foi a única causa do aumento dos empréstimos
-(E) a diretora considera o aumento dos empréstimos um resultado sem valor
+(A) o recreio deveria ser usado somente para leitura silenciosa, sem empréstimos nem conversa
+(B) a abertura no recreio aumentou os empréstimos, com resultado positivo, mas cautela
+(C) os alunos passaram a ler livros bem mais longos logo depois da mudança de horário da biblioteca
+(D) a estante de novidades, sozinha, foi a única causa do aumento dos empréstimos no recreio
+(E) a diretora considera o aumento dos empréstimos um resultado sem valor para a escola
 
 **2.** No trecho “A diretora observa, porém, que o aumento não prova...”, a palavra “porém” introduz:
 
@@ -29,19 +29,19 @@ Quando a biblioteca da escola passou a abrir também no recreio, o número de em
 
 **3.** É correto inferir do Texto I que:
 
-(A) um livro curto pode funcionar como porta de entrada para leituras mais longas
-(B) livros retirados por curiosidade nunca são lidos
-(C) todos os alunos da escola passaram a frequentar a biblioteca
+(A) um livro curto pode abrir caminho para leituras mais longas
+(B) livros retirados apenas por curiosidade nunca chegam a ser lidos pelos alunos
+(C) todos os alunos da escola passaram a frequentar a biblioteca no recreio
 (D) o bilhete com a razão da escolha era obrigatório para emprestar
 (E) a diretora pretende fechar a biblioteca no recreio
 
 **4.** A expressão “por si só”, em “o aumento não prova, por si só, que todos passaram a ler mais páginas”, significa:
 
 (A) sozinho, sem a ajuda da diretora
-(B) de forma secreta
-(C) em voz alta
-(D) aos poucos
-(E) isoladamente, sem outras informações
+(B) de forma secreta, sem ninguém saber
+(C) em voz alta, diante de todos
+(D) aos poucos, com o passar do tempo
+(E) isoladamente, sem outros dados
 
 **5.** A opinião da diretora sobre o resultado pode ser resumida como:
 
@@ -69,17 +69,17 @@ Um aplicativo de exercícios promete corrigir respostas em segundos. A rapidez a
 
 (A) oposição ao que foi afirmado antes
 (B) causa do que foi afirmado antes
-(C) finalidade
-(D) tempo
+(C) finalidade do que foi afirmado antes
+(D) relação de tempo com o fato anterior
 (E) adição de uma ideia equivalente
 
 **8.** Segundo o Texto II, as pistas graduais servem para:
 
-(A) esconder a solução para sempre do aluno
-(B) punir quem erra mais de uma vez
-(C) acelerar ainda mais a correção automática
+(A) esconder a solução para sempre do aluno, mesmo depois das tentativas
+(B) punir quem erra mais de uma vez na mesma etapa do exercício
+(C) acelerar ainda mais a correção automática das respostas dos alunos
 (D) substituir a aula do professor
-(E) apontar primeiro a etapa suspeita e só depois mostrar a solução
+(E) apontar a etapa suspeita antes de mostrar a solução
 
 **9.** Do Texto II, conclui-se que, para o autor, o erro do aluno:
 
@@ -105,11 +105,11 @@ Plantar árvores numa rua não a torna, de imediato, mais fresca. Nos primeiros 
 
 **11.** De acordo com o Texto III, plantar árvores numa rua:
 
-(A) torna a rua mais fresca já no primeiro verão
+(A) torna a rua bem mais fresca já no primeiro verão depois do plantio
 (B) dispensa cuidados depois do plantio
 (C) aumenta a quantidade de água que escorre para o bueiro
 (D) só traz prejuízo, pois cobra paciência
-(E) traz benefícios reais, mas que levam tempo para aparecer
+(E) traz benefícios reais, mas que levam tempo
 
 **12.** Quem conclui, “apressadamente”, que o plantio não funciona é quem:
 
@@ -121,11 +121,11 @@ Plantar árvores numa rua não a torna, de imediato, mais fresca. Nos primeiros 
 
 **13.** Em “O benefício, portanto, é real, mas tem prazo”, a palavra “portanto” introduz:
 
-(A) uma oposição
-(B) uma causa
-(C) uma condição
-(D) uma conclusão do que foi exposto
-(E) uma dúvida
+(A) uma oposição ao que foi dito
+(B) uma causa do que foi dito
+(C) uma condição para o benefício
+(D) uma conclusão do exposto
+(E) uma dúvida sobre o benefício
 
 **14.** Segundo o Texto III, a raiz da árvore ajuda a:
 
@@ -151,27 +151,27 @@ Antes dos relógios de pulso, o sino da igreja organizava o dia da vila: chamava
 
 **16.** O Texto IV contrasta principalmente:
 
-(A) a igreja e a fábrica como locais de trabalho
-(B) o relógio de pulso e o relógio de ponto
-(C) a missa e a feira como eventos da vila
-(D) o tempo marcado por momentos comuns e o tempo contado em horas iguais
+(A) a igreja e a fábrica como locais de trabalho da vila
+(B) o relógio de pulso e o relógio de ponto como instrumentos da fábrica
+(C) a missa e a feira como os principais eventos sociais da vila
+(D) o tempo dos momentos comuns e o tempo das horas iguais
 (E) quem chegava cedo e quem saía tarde da fábrica
 
 **17.** Em “o atraso virou falta mensurável”, “mensurável” significa que o atraso passou a ser:
 
-(A) perdoado com facilidade
+(A) perdoado com facilidade por todos
 (B) comentado por toda a vila
-(C) algo que pode ser medido e registrado
+(C) medido e registrado em números
 (D) motivo de conversa na porta
-(E) impossível de perceber
+(E) impossível de perceber ou registrar
 
 **18.** É correto afirmar, com base no Texto IV, que:
 
-(A) na vila do sino, ninguém trabalhava
-(B) a precisão do novo tempo veio acompanhada de perda de flexibilidade
+(A) na vila do sino, ninguém trabalhava nem tinha horários a cumprir
+(B) a precisão veio com perda de flexibilidade
 (C) o relógio de ponto tolerava conversas na porta
 (D) a fábrica acabou com a feira e com a missa
-(E) os minutos já eram contados antes dos relógios
+(E) os minutos já eram contados por todos antes dos relógios de pulso
 
 **19.** A expressão “certa flexibilidade”, no Texto IV, indica:
 
@@ -183,8 +183,8 @@ Antes dos relógios de pulso, o sino da igreja organizava o dia da vila: chamava
 
 **20.** A conclusão do autor do Texto IV pode ser expressa assim:
 
-(A) o sino era melhor em tudo que o relógio
-(B) a fábrica deveria voltar a usar o sino
-(C) medir o tempo não trouxe ganho algum
+(A) o sino da igreja era melhor em tudo que o relógio de ponto
+(B) a fábrica deveria voltar a usar o sino para marcar o dia
+(C) medir o tempo com precisão não trouxe ganho algum para a vila
 (D) a conversa na porta era o maior valor da vila
-(E) a nova medida do tempo trouxe ganho de precisão e perda de tolerância
+(E) ganhou-se precisão, mas perdeu-se tolerância no tempo

@@ -588,3 +588,40 @@ dialog.sedu-recompensa::backdrop{background:rgba(5,25,14,.62);backdrop-filter:bl
   .sedu-recompensa .acoes button,.sedu-recompensa .acoes .botao{flex:1 1 100%;justify-content:center;text-align:center}
 }
 @media print{.sedu-recompensa-pill,dialog.sedu-recompensa{display:none!important}}
+
+/* Melhorias MELHORIAS.md (29/12): celular, contraste e home enxuta */
+/* Filtros nunca ultrapassam a tela */
+.filtros label{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;max-width:100%}
+.filtros select,.filtros input{max-width:100%;min-width:0}
+input,select,textarea{max-width:100%}
+img,table{max-width:100%}
+table.gabarito-tabela{margin:14px 0}
+table.gabarito-tabela td,table.gabarito-tabela th{text-align:center}
+/* Subtítulos com contraste nos dois temas (antes herdavam verde escuro no escuro) */
+body>h2,body>h3,main h2,main h3{color:var(--verde-escuro)}
+html[data-tema="escuro"] body>h2,html[data-tema="escuro"] body>h3,
+html[data-tema="escuro"] main h2,html[data-tema="escuro"] main h3{color:var(--verde-escuro)}
+p.secao-sub,.secao-sub{color:var(--muted)}
+/* Aviso na própria página (substitui alert) */
+.aviso-pagina{position:sticky;top:64px;z-index:55;margin:12px 0;padding:13px 16px;border-radius:14px;
+  background:var(--verde-claro);color:var(--verde-escuro);border:1.5px solid var(--verde);
+  font-weight:800;box-shadow:var(--sombra)}
+/* Home recolhível */
+details.mais-home{margin-top:18px}
+details.mais-home>summary{cursor:pointer;font-weight:900;font-size:1.05rem;color:var(--verde-escuro);
+  padding:14px 16px;background:var(--card);border:1px solid var(--linha);border-radius:var(--raio);
+  min-height:48px;list-style:none}
+details.mais-home>summary::-webkit-details-marker{display:none}
+details.mais-home>summary::after{content:" ▾"}
+details.mais-home[open]>summary::after{content:" ▴"}
+@media(max-width:640px){
+  /* Imprimir some em tela estreita: use o menu do navegador */
+  .btn-imprimir{display:none!important}
+  .filtros label{display:flex;width:100%}
+  .filtros select,.filtros input{flex:1 1 auto;width:100%}
+  .filtros button{width:100%}
+  /* Recompensa acima do Pomodoro, sem ficar sob ele */
+  .sedu-recompensa-pill{left:10px;bottom:150px}
+  .stats{grid-template-columns:1fr 1fr!important}
+}
+@media print{details.mais-home>summary{display:none!important}}

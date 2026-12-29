@@ -220,7 +220,7 @@
     if(window.PomoGlobal)ligar();
     else{
       var s=document.createElement("script");
-      s.src=base()+"assets/pomodoro-global.js?v=20261229-recompensa1";
+      s.src=base()+"assets/pomodoro-global.js?v=20261229-melhorias1";
       s.onload=ligar;document.body.appendChild(s);
     }
   }
@@ -357,7 +357,7 @@
   function comecar(){
     if(!window.SEDU||!SEDU.foco){
       var s=document.createElement("script");
-      s.src=base()+"assets/sedu-core.js?v=20261229-recompensa1";
+      s.src=base()+"assets/sedu-core.js?v=20261229-melhorias1";
       s.onload=function(){atualizar();verificarLembrete()};
       document.body.appendChild(s);return;
     }

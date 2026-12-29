@@ -153,11 +153,11 @@ Estratégia: antes de montar a regra de três, pergunte "se uma grandeza aumenta
 
 **19.** Um valor sofre aumento de 25% e, em seguida, redução de 20% sobre o novo valor. O resultado, comparado ao valor inicial, é:
 
-(A) um aumento de 5%
-(B) uma redução de 5%
-(C) exatamente o valor inicial
-(D) um aumento de 1%
-(E) uma redução de 1%
+(A) um aumento de 5% em relação ao valor inicial
+(B) uma redução de 5% em relação ao valor inicial
+(C) sem alteração em relação ao valor inicial
+(D) um aumento de 1% em relação ao valor inicial
+(E) uma redução de 1% em relação ao valor inicial
 
 **20.** Um produto de R$ 250,00 é vendido à vista com desconto de 12%. O preço à vista é:
 
