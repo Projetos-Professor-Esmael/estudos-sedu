@@ -5,10 +5,10 @@
 <p style="text-align:center"><button onclick="preset(25,5)">25/5</button><button onclick="preset(50,10)">50/10</button><button onclick="preset(15,3)">15/3 leve</button></p>
 <p class="no-print">Personalizado: foco <input id="focusMin" type="number" min="1" max="120" value="25"> min · pausa <input id="breakMin" type="number" min="1" max="60" value="5"> min · ciclos <input id="cycles" type="number" min="1" max="12" value="2"></p>
 <p class="no-print"><label><input type="checkbox" id="sound" checked> som do alarme</label> <label><input type="checkbox" id="vibrate" checked> vibração</label> <label><input type="checkbox" id="notif"> notificação</label>
-<label>batida <select id="bpm"><option value="0">mudo</option><option value="40">40 bpm</option><option value="60">60 bpm</option><option value="80">80 bpm</option><option value="100">100 bpm</option></select></label></p>
+<label>volume <input id="volume" type="range" min="0" max="100" step="5" value="80"> <strong id="volumeVal">80%</strong></label> <button class="alt" type="button" onclick="PomoGlobal.testarSom()">🔊 Testar som</button> <label>batida <select id="bpm"><option value="0">mudo</option><option value="40">40 bpm</option><option value="60">60 bpm</option><option value="80">80 bpm</option><option value="100">100 bpm</option></select></label></p>
 <p style="text-align:center"><button onclick="startPause()" id="startBtn">▶ Começar foco</button><button class="alt" onclick="reset()">↺ Zerar</button><button class="alt" onclick="skip()">⏭ Pular fase</button></p>
 <p id="status"></p>
-<p class="no-print">⏱️ Ao começar, um mini timer fica no canto inferior de <strong>todas as páginas</strong>: pode ir às questões, imprimir e fazer no papel que ele continua contando, com batida suave para perceber o tempo e alarme no fim. Pausar, retomar e zerar funcionam de qualquer página.</p></section>
+<p class="no-print">⏱️ Ao começar, um mini timer fica <strong>sobreposto em todas as páginas</strong> — arraste pelo ⠿ para onde quiser e aumente/diminua no painel dele; posição e tamanho ficam salvos: pode ir às questões, imprimir e fazer no papel que ele continua contando, com batida suave para perceber o tempo e alarme no fim. Pausar, retomar e zerar funcionam de qualquer página.</p></section>
 <section class="card"><h2>🎯 Antes de começar (30 segundos)</h2><ol><li>Abra a <a href="plano.html">próxima tarefa no planejador</a>.</li><li>Escolha só o primeiro bloco: revisão ou questões.</li><li>Se bater vontade de fugir, anote e volte — só até o timer tocar.</li></ol>
 <p><a href="sessao.html"><strong>▶ Sessão guiada</strong></a> · <a href="flashcards.html">Flashcards</a> · <a href="banco-questoes/index.html">Banco</a> · <a href="painel.html">Painel</a> · <a href="index.html">Índice</a></p></section>
 <section class="card"><h2>📈 Sessões neste aparelho</h2><p id="history"></p><button class="alt no-print" onclick="clearHistory()">Limpar registro</button> <button class="alt" onclick="window.print()">🖨️ Imprimir A4</button></section>
@@ -50,7 +50,9 @@ function render(e,rest){
 }
 /* Preferências de som/vibração/notificação/batida: as mesmas do overlay */
 (function(){var p=PomoGlobal.prefs();
-  $('sound').checked=p.som;$('vibrate').checked=p.vibrar;$('notif').checked=p.notif;
+  $('sound').checked=p.som;$('volume').value=p.volume;$('volumeVal').textContent=p.volume+'%';
+  $('volume').addEventListener('input',function(){$('volumeVal').textContent=this.value+'%'});
+  $('volume').addEventListener('change',function(){PomoGlobal.salvarPrefs({pomoVolume:+this.value})});$('vibrate').checked=p.vibrar;$('notif').checked=p.notif;
   $('bpm').value=String(p.bpm);
   if(!$('focusMin').value||!PomoGlobal.estado())$('focusMin').value=p.focoMin;
   $('sound').addEventListener('change',function(){PomoGlobal.salvarPrefs({pomoSom:this.checked})});
