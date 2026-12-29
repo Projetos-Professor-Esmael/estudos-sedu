@@ -51,3 +51,10 @@ Os próximos dias seguem o [`cronograma.md`](cronograma.md) e serão adicionados
 - FCC — concurso SEDU-ES 2024: https://www.concursosfcc.com.br/concursos/sedes124/index.html
 - SEGER-ES — Concurso SEDU 01/2024: https://seger.es.gov.br/Sedu_1_2024
 - FCC — convocação do concurso de 2022: https://www.concursosfcc.com.br/concursos/sedes221/edital_seger-sedu_n0_08-convocacao_provas_e_entrega_de_titulos.pdf
+
+## Site (UI/UX) e atualização automática do índice
+
+- `index.html` é a página principal moderna (verde Educa, cards, busca/filtros, progresso salvo no aparelho).
+- **`dados.json` é a fonte única do índice**: ferramentas e dias de estudo. Para um dia novo aparecer no site principal, basta acrescentar um item em `dias` (`dia`, `data`, `disciplina`, `tema`, `questoes`, `pasta`) e subir junto com a pasta do dia — o `index.html` NÃO precisa ser editado.
+- `assets/educa.css` + `assets/educa.js`: design system e navegação global compartilhados por todas as páginas. Página nova deve incluir os dois (em subpasta, `../assets/...` e `data-base="../"`).
+- Impressão A4 preservada: navegação/botões somem no papel.

@@ -9,7 +9,7 @@ button{background:#0b6e2f;color:#fff;border:0;cursor:pointer} .alt{display:block
 .contexto{background:#f0f7f0;border-left:4px solid #0b6e2f;padding:10px 12px;border-radius:6px;line-height:1.5}
 #mais{width:100%;padding:13px;font-size:16px}
 @media print{header,.filtros,button{display:none} body{background:#fff} .card{box-shadow:none;break-inside:avoid} .coment{display:block}}
-</style></head><body><header><h1>Banco de Questões SEDU</h1><p>200 questões originais em estilo FCC — Dias 1–5 e 7–11 completos (o Dia 6 foi o simulado) · filtros por disciplina, assunto, dia e dificuldade · modo prova, estatísticas no aparelho e caderno de erros</p></header>
+</style><link rel="stylesheet" href="../assets/educa.css"></head><body><header><h1>Banco de Questões SEDU</h1><p>200 questões originais em estilo FCC — Dias 1–5 e 7–11 completos (o Dia 6 foi o simulado) · filtros por disciplina, assunto, dia e dificuldade · modo prova, estatísticas no aparelho e caderno de erros</p></header>
 <main><section class="card filtros"><h2>Filtrar</h2>
 <label>Disciplina <select id="fDisciplina"><option value="">Todas</option></select></label>
 <label>Assunto <select id="fAssunto"><option value="">Todos</option></select></label>
@@ -58,4 +58,4 @@ function mostrarMais(){limite+=20; render();}
 function modoProva(){prova=!prova; alert(prova?'Modo prova ligado: gabarito escondido até desligar.':'Correção liberada.'); render();}
 function verErros(){prova=false; limite=20; filtradas=Q.filter(x=>respostas[x.id]&&!respostas[x.id].acertou); render();}
 aplicar(true);
-</script></body></html>
+</script><script src="../assets/educa.js" data-base="../" defer></script></body></html>

@@ -1,19 +1,225 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Concurso SEDU-ES Matemática — Material em HTML</title><style>body{font-family:Arial,sans-serif;max-width:820px;margin:24px auto;padding:0 20px;line-height:1.6;color:#1a1a1a}h1{background:#1b7a43;color:#fff;padding:14px 18px;border-radius:8px}h2,h3{color:#1b7a43}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccc;padding:6px 8px;text-align:left}blockquote{background:#eef7f0;border-left:4px solid #1b7a43;padding:8px 14px}a{color:#1b7a43}@media print{body{margin:0}}</style><style id="print-a4">
-.btn-imprimir{position:fixed;right:16px;bottom:16px;background:#1b7a43;color:#fff;border:0;border-radius:24px;padding:12px 20px;font-size:16px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)}
-@page{size:A4;margin:18mm 15mm 18mm 15mm}
-@media print{
- body{max-width:none;margin:0;padding:0;font-size:12pt;line-height:1.5;color:#000;background:#fff}
- h1{background:none!important;color:#000!important;border-bottom:2px solid #1b7a43;border-radius:0;padding:0 0 8px}
- h2,h3{color:#000;page-break-after:avoid}
- p,li,tr{page-break-inside:avoid}
- .btn-imprimir,a[href="../index.html"]{display:none!important}
- *{-webkit-print-color-adjust:economy;print-color-adjust:economy}
-}
-</style></head><body>
-<h1>Concurso SEDU-ES — Matemática</h1>
-<p>Material completo em HTML (equivalente aos PDFs): questões, gabarito comentado e teoria de cada dia. Abra no celular ou imprima pelo navegador.</p>
-<ul><li><strong>Dia 01</strong> — Múltiplos, divisores, MMC/MDC: <a href="dia-01/questoes.html">questões</a> · <a href="dia-01/gabarito-comentado.html">gabarito comentado</a> · <a href="dia-01/teoria-resumo.html">teoria-resumo</a></li><li><strong>Dia 02</strong> — Legislação — LDB: <a href="dia-02/questoes.html">questões</a> · <a href="dia-02/gabarito-comentado.html">gabarito comentado</a> · <a href="dia-02/teoria-resumo.html">teoria-resumo</a></li><li><strong>Dia 03</strong> — Racionais, irracionais e reta real: <a href="dia-03/questoes.html">questões</a> · <a href="dia-03/gabarito-comentado.html">gabarito comentado</a> · <a href="dia-03/teoria-resumo.html">teoria-resumo</a></li><li><strong>Dia 04</strong> — Português — interpretação FCC: <a href="dia-04/questoes.html">questões</a> · <a href="dia-04/gabarito-comentado.html">gabarito comentado</a> · <a href="dia-04/teoria-resumo.html">teoria-resumo</a></li><li><strong>Dia 05</strong> — Conjuntos e intervalos: <a href="dia-05/questoes.html">questões</a> · <a href="dia-05/gabarito-comentado.html">gabarito comentado</a> · <a href="dia-05/teoria-resumo.html">teoria-resumo</a></li><li><strong>Dia 07</strong> — Razão, proporção e porcentagem: <a href="dia-07/questoes.html">questões</a> · <a href="dia-07/gabarito-comentado.html">gabarito comentado</a> · <a href="dia-07/teoria-resumo.html">teoria-resumo</a></li><li><strong>Dia 08</strong> — BNCC: <a href="dia-08/questoes.html">questões</a> · <a href="dia-08/gabarito-comentado.html">gabarito comentado</a> · <a href="dia-08/teoria-resumo.html">teoria-resumo</a></li><li><strong>Dia 09</strong> — Expressões algébricas e fatoração: <a href="dia-09/questoes.html">questões</a> · <a href="dia-09/gabarito-comentado.html">gabarito comentado</a> · <a href="dia-09/teoria-resumo.html">teoria-resumo</a></li>
-<li><strong>Dia 10</strong> — Legislação — Currículo do Espírito Santo: <a href="dia-10/questoes.html">questões</a> · <a href="dia-10/gabarito-comentado.html">gabarito comentado</a> · <a href="dia-10/teoria-resumo.html">teoria-resumo</a></li>
-<li><strong>Dia 11</strong> — Equações e inequações do 1º grau: <a href="dia-11/questoes.html">questões</a> · <a href="dia-11/gabarito-comentado.html">gabarito comentado</a> · <a href="dia-11/teoria-resumo.html">teoria-resumo</a></li>
-<li><strong>Pomodoro</strong> — foco 25/5, 50/10 ou personalizado, com registro de sessões: <a href="pomodoro.html">abrir Pomodoro</a></li><li><strong>Flashcards</strong> — estudo reverso interativo e revisão espaçada: <a href="flashcards.html">abrir flashcards</a></li><li><strong>Planejador</strong> — suas horas, próxima tarefa e revisão de 7 dias: <a href="plano.html">abrir plano da semana</a></li><li><strong>Painel</strong> — domínio por disciplina/assunto, meta semanal e discursiva: <a href="painel.html">abrir painel</a></li><li><strong>Banco de Questões</strong> — filtros, modo prova, estatísticas e caderno de erros: <a href="banco-questoes/index.html">abrir banco</a></li><li><strong>Dia 6</strong> — Simulado Semana 1 (30 questões): <a href="simulados/simulado-semana-01.html">simulado interativo</a></li></ul>
-<button class="btn-imprimir" onclick="window.print()">🖨️ Imprimir</button></body></html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Material de estudo para o concurso SEDU-ES Matemática: questões originais estilo FCC, planejador, painel, banco de questões, flashcards e Pomodoro.">
+<meta name="theme-color" content="#0b7a43">
+<title>SEDU-ES Matemática — seu estudo de hoje</title>
+<link rel="stylesheet" href="assets/educa.css">
+<style>
+.hero{background:linear-gradient(135deg,#064e2a,#0b7a43 55%,#12a15c);color:#fff;border-radius:0 0 32px 32px;
+  padding:38px 20px 34px;position:relative;overflow:hidden}
+.hero::after{content:"∑ π √ ÷ ×";position:absolute;right:14px;top:6px;font-size:5.2rem;font-weight:900;opacity:.10;letter-spacing:.1em}
+.hero .wrap{max-width:1040px;margin:auto;position:relative;z-index:1}
+.hero .kicker{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+  padding:5px 12px;border-radius:999px;font-size:.82rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.hero h1{font-size:clamp(1.9rem,5.5vw,3.1rem);line-height:1.08;letter-spacing:-.025em;margin:14px 0 8px;max-width:16ch}
+.hero p{margin:0;opacity:.94;font-size:1.05rem;max-width:56ch}
+.hero .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hero .acoes a{text-decoration:none;border-radius:999px;padding:13px 20px;font-weight:900;min-height:48px;display:inline-flex;align-items:center;gap:8px}
+.hero .primario{background:var(--dourado);color:#2a2000}
+.hero .secundario{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.5)}
+main{max-width:1040px;margin:auto;padding:22px 16px 56px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:-6px 0 26px}
+.stat{background:#fff;border:1px solid var(--linha);border-radius:var(--raio);box-shadow:var(--sombra);padding:16px}
+.stat .num{font-size:1.9rem;font-weight:900;letter-spacing:-.02em;color:var(--verde-escuro)}
+.stat .rot{color:var(--muted);font-size:.88rem;font-weight:700}
+.barra{height:10px;background:var(--verde-claro);border-radius:999px;overflow:hidden;margin-top:10px}
+.barra i{display:block;height:100%;background:linear-gradient(90deg,var(--verde),#12a15c);border-radius:999px;transition:width .4s}
+h2.secao{font-size:1.35rem;letter-spacing:-.015em;margin:30px 0 4px}
+p.secao-sub{color:var(--muted);margin:0 0 16px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.tool{background:#fff;border:1px solid var(--linha);border-radius:var(--raio);box-shadow:var(--sombra);
+  padding:18px;text-decoration:none;color:var(--tinta);transition:transform .15s,border-color .15s}
+.tool:hover{transform:translateY(-3px);border-color:var(--verde)}
+.tool .icone{font-size:1.7rem}
+.tool h3{margin:8px 0 4px;font-size:1.05rem}
+.tool p{margin:0;color:var(--muted);font-size:.92rem}
+.controles{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 16px}
+.busca{flex:1 1 240px;position:relative}
+.busca input{width:100%;padding-left:42px!important}
+.busca span{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:.55}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--linha);background:#fff;color:var(--muted);border-radius:999px;
+  padding:9px 15px;font-weight:800;cursor:pointer;min-height:42px}
+.chip[aria-pressed="true"]{background:var(--verde);border-color:var(--verde);color:#fff}
+.dias{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.dia{background:#fff;border:1px solid var(--linha);border-radius:var(--raio);box-shadow:var(--sombra);
+  padding:18px;display:flex;flex-direction:column;gap:10px}
+.dia.novo{border-color:var(--dourado);box-shadow:0 0 0 2px #fdf0c4,var(--sombra)}
+.dia .topo{display:flex;align-items:center;gap:10px}
+.dia .n{width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;font-weight:900;
+  background:var(--verde-claro);color:var(--verde-escuro);font-size:1.05rem}
+.dia.feito .n{background:var(--verde);color:#fff}
+.dia h3{margin:0;font-size:1.02rem;line-height:1.3}
+.dia .meta{color:var(--muted);font-size:.85rem;font-weight:700}
+.selo{margin-left:auto;background:#fdf0c4;color:#7a5c00;border-radius:999px;padding:3px 10px;font-size:.75rem;font-weight:900;white-space:nowrap}
+.dia .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.dia .links a{flex:1;text-align:center;text-decoration:none;font-weight:800;border-radius:11px;padding:11px 8px;min-height:44px;
+  background:var(--verde-nevoa);color:var(--verde-escuro);border:1px solid var(--linha)}
+.dia .links a.principal{background:var(--verde);color:#fff;border-color:var(--verde)}
+.dia label.feito-check{display:flex;gap:9px;align-items:center;font-weight:700;color:var(--muted);cursor:pointer;padding-top:2px}
+.dia label.feito-check input{width:20px;height:20px;accent-color:var(--verde)}
+.vazio{text-align:center;color:var(--muted);padding:36px 16px;background:#fff;border:1.5px dashed var(--linha);border-radius:var(--raio)}
+.hoje{background:linear-gradient(135deg,#fff8e1,#fff);border:1.5px solid #f0d98a;border-radius:var(--raio);
+  box-shadow:var(--sombra);padding:18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.hoje .txt{flex:1 1 260px}.hoje h3{margin:0 0 4px}.hoje p{margin:0;color:var(--muted)}
+.hoje a{background:var(--verde);color:#fff;text-decoration:none;font-weight:900;border-radius:999px;padding:13px 20px}
+@media(max-width:560px){.dias{grid-template-columns:1fr}.hero::after{font-size:3rem}}
+@media print{.hero{background:none;color:#000;border-radius:0;padding:0 0 10px}.hero .acoes,.controles,.dia .links,.dia label{display:none!important}
+  .dia,.tool,.stat{box-shadow:none;break-inside:avoid}main{padding:0}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker">🎓 Concurso SEDU-ES · Professor B</span>
+    <h1>Matemática, 1 hora por dia. Sem enrolação.</h1>
+    <p>Questões originais em estilo FCC, gabarito comentado e teoria só dos erros — do celular ou impresso para a aula.</p>
+    <div class="acoes">
+      <a class="primario" id="cta-hoje" href="plano.html">▶ Começar o estudo de hoje</a>
+      <a class="secundario" href="banco-questoes/index.html">🎯 Banco de questões</a>
+      <a class="secundario" href="pomodoro.html">🍅 Focar com Pomodoro</a>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="stats" aria-label="Seu progresso neste aparelho">
+    <div class="stat"><div class="num" id="st-dias">–</div><div class="rot">dias de estudo publicados</div>
+      <div class="barra" role="progressbar" aria-label="Dias concluídos" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="st-barra-wrap"><i id="st-barra" style="width:0%"></i></div></div>
+    <div class="stat"><div class="num" id="st-questoes">–</div><div class="rot">questões no material</div></div>
+    <div class="stat"><div class="num" id="st-respondidas">0</div><div class="rot">respondidas no banco</div></div>
+    <div class="stat"><div class="num" id="st-acerto">—</div><div class="rot">seu % de acertos</div></div>
+  </section>
+
+  <section class="hoje" id="hoje" aria-label="Próximo passo">
+    <div class="txt"><h3>⏰ Seu próximo passo</h3><p id="hoje-txt">Carregando seu material…</p></div>
+    <a id="hoje-link" href="plano.html">Abrir planejador →</a>
+  </section>
+
+  <h2 class="secao">🧰 Ferramentas</h2>
+  <p class="secao-sub">Tudo o que você aprovou, num lugar só.</p>
+  <section class="tools" id="tools" aria-label="Ferramentas de estudo"></section>
+
+  <h2 class="secao">📚 Dias de estudo</h2>
+  <p class="secao-sub">Busque pelo tema ou filtre pela disciplina. Marque o dia como feito — fica salvo neste aparelho.</p>
+  <div class="controles">
+    <div class="busca"><span aria-hidden="true">🔎</span>
+      <input id="busca" type="search" placeholder="Buscar tema… ex.: função, LDB, BNCC" aria-label="Buscar dia pelo tema"></div>
+    <div class="chips" id="chips" role="group" aria-label="Filtrar por disciplina"></div>
+  </div>
+  <section class="dias" id="dias" aria-live="polite"></section>
+  <p class="vazio" id="vazio" hidden>Nenhum dia encontrado com esse filtro. Limpe a busca para ver tudo.</p>
+</main>
+
+<button class="btn-imprimir" onclick="window.print()">🖨️ Imprimir</button>
+<script src="assets/educa.js" data-base="" defer></script>
+<script>
+(function(){
+  "use strict";
+  var FEITOS="sedu-dias-concluidos";
+  var feitos={}; try{feitos=JSON.parse(localStorage.getItem(FEITOS)||"{}")}catch(e){}
+  var dados=null, filtro="Todas", termo="";
+
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function fmtData(iso){var p=iso.split("-");return p[2]+"/"+p[1]+"/"+p[0]}
+
+  function stats(){
+    var resp={}; try{resp=JSON.parse(localStorage.getItem("sedu-banco-resp")||"{}")}catch(e){}
+    var ids=Object.keys(resp), acertos=0;
+    ids.forEach(function(id){var r=resp[id]; if(r&&(r.correta===true||r.acertou===true||r.ok===true))acertos++});
+    document.getElementById("st-respondidas").textContent=ids.length;
+    document.getElementById("st-acerto").textContent=ids.length?Math.round(acertos/ids.length*100)+"%":"—";
+    if(!dados)return;
+    var total=dados.dias.length, feitosN=dados.dias.filter(function(d){return feitos[d.dia]}).length;
+    document.getElementById("st-dias").textContent=feitosN+" de "+total;
+    document.getElementById("st-questoes").textContent=dados.dias.reduce(function(a,d){return a+(d.questoes||0)},0);
+    var pct=total?Math.round(feitosN/total*100):0;
+    document.getElementById("st-barra").style.width=pct+"%";
+    document.getElementById("st-barra-wrap").setAttribute("aria-valuenow",pct);
+  }
+
+  function proximo(){
+    if(!dados)return;
+    var pendente=dados.dias.filter(function(d){return !feitos[d.dia]})[0]||dados.dias[dados.dias.length-1];
+    var href=pendente.href||(pendente.pasta+"/questoes.html");
+    document.getElementById("hoje-txt").innerHTML=
+      "<strong>Dia "+pendente.dia+" — "+esc(pendente.tema)+"</strong> ("+esc(pendente.disciplina)+"). "+
+      "Comece com 5 min refazendo só os erros de 7 dias atrás, depois 25 min de questões com Pomodoro.";
+    var link=document.getElementById("hoje-link");
+    link.href=href; link.textContent="Estudar o Dia "+pendente.dia+" →";
+    document.getElementById("cta-hoje").href=href;
+  }
+
+  function renderTools(){
+    document.getElementById("tools").innerHTML=dados.ferramentas.map(function(f){
+      return '<a class="tool" href="'+esc(f.href)+'"><span class="icone" aria-hidden="true">'+f.icone+
+        '</span><h3>'+esc(f.nome)+'</h3><p>'+esc(f.descricao)+'</p></a>';
+    }).join("");
+  }
+
+  function renderChips(){
+    var discs=["Todas"].concat(dados.dias.map(function(d){return d.disciplina})
+      .filter(function(v,i,a){return a.indexOf(v)===i}));
+    document.getElementById("chips").innerHTML=discs.map(function(d){
+      return '<button type="button" class="chip" data-disc="'+esc(d)+'" aria-pressed="'+(d===filtro)+'">'+esc(d)+'</button>';
+    }).join("");
+    Array.prototype.forEach.call(document.querySelectorAll(".chip"),function(b){
+      b.addEventListener("click",function(){filtro=b.dataset.disc;renderChips();renderDias()});
+    });
+  }
+
+  function renderDias(){
+    var ultimo=Math.max.apply(null,dados.dias.map(function(d){return d.dia}));
+    var lista=dados.dias.filter(function(d){
+      var okDisc=filtro==="Todas"||d.disciplina===filtro;
+      var okTermo=!termo||(d.tema+" "+d.disciplina+" dia "+d.dia).toLowerCase().indexOf(termo)>-1;
+      return okDisc&&okTermo;
+    }).slice().reverse();
+    document.getElementById("vazio").hidden=lista.length>0;
+    document.getElementById("dias").innerHTML=lista.map(function(d){
+      var links=d.href
+        ? '<a class="principal" href="'+esc(d.href)+'">Abrir simulado</a>'
+        : '<a class="principal" href="'+d.pasta+'/questoes.html">Questões</a>'
+          +'<a href="'+d.pasta+'/gabarito-comentado.html">Gabarito</a>'
+          +'<a href="'+d.pasta+'/teoria-resumo.html">Teoria</a>';
+      return '<article class="dia'+(d.dia===ultimo?" novo":"")+(feitos[d.dia]?" feito":"")+'">'
+        +'<div class="topo"><span class="n" aria-hidden="true">'+(feitos[d.dia]?"✓":d.dia)+'</span>'
+        +'<div><h3>Dia '+d.dia+" — "+esc(d.tema)+'</h3>'
+        +'<span class="meta">'+esc(d.disciplina)+" · "+fmtData(d.data)+" · "+d.questoes+' questões</span></div>'
+        +(d.dia===ultimo?'<span class="selo">NOVO</span>':"")+'</div>'
+        +'<div class="links">'+links+'</div>'
+        +'<label class="feito-check"><input type="checkbox" data-dia="'+d.dia+'"'+(feitos[d.dia]?" checked":"")+'> Dia concluído</label>'
+        +'</article>';
+    }).join("");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-dia]"),function(c){
+      c.addEventListener("change",function(){
+        feitos[c.dataset.dia]=c.checked;
+        localStorage.setItem(FEITOS,JSON.stringify(feitos));
+        stats();proximo();renderDias();
+      });
+    });
+  }
+
+  document.getElementById("busca").addEventListener("input",function(e){
+    termo=e.target.value.trim().toLowerCase(); if(dados)renderDias();
+  });
+
+  /* Fonte única: dados.json. A rotina das 6h30 só acrescenta o dia novo nele
+     e esta página reflete automaticamente. */
+  fetch("dados.json",{cache:"no-cache"}).then(function(r){
+    if(!r.ok)throw new Error(r.status); return r.json();
+  }).then(function(json){
+    dados=json; renderTools(); renderChips(); renderDias(); stats(); proximo();
+  }).catch(function(){
+    document.getElementById("hoje-txt").textContent=
+      "Não consegui carregar a lista de dias agora. Confira a conexão e atualize a página — as ferramentas acima continuam acessíveis pelo menu.";
+    stats();
+  });
+  stats();
+})();
+</script>
+</body>
+</html>
