@@ -6,7 +6,7 @@
   "use strict";
   if(window.SEDURecompensa)return;
   var META=5, RECOMPENSA_MIN=10;
-  var JOGO="https://projetos-professor-esmael.github.io/Oficina_3D/exemplos/metal-slug-recompensa.html";
+  var JOGO="https://projetos-professor-esmael.github.io/Oficina_3D/exemplos/metal-slug-inicio-terra.html";
   var VIDEOS=[
     {id:"u2378EPzfxE",rotulo:"🧠 Vencer a procrastinação",
      titulo:"Como vencer a procrastinação mesmo sem motivação para estudar?",
@@ -66,7 +66,7 @@
     return location.origin+base+"banco-questoes/index.html?recompensa=voltar";
   }
   function jogoUrl(){
-    return JOGO+"?recompensa=sedu&inicio="+Date.now()+
+    return JOGO+"?v=58-20261229&recompensa=sedu&inicio="+Date.now()+
       "&voltar="+encodeURIComponent(voltarUrl());
   }
   function renderPill(){
