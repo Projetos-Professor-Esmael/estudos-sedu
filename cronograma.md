@@ -41,3 +41,6 @@ Formato de cada dia: 5 min revisão de erros + 25 min questões cronometradas + 
 
 ## Depois das 4 semanas
 Repetir o ciclo avançando: trigonometria, geometria espacial, estatística e probabilidade, funções trigonométricas, e aprofundar legislação/pedagógicos. A cada mês: 1 simulado completo, contagem de acertos por bloco e ajuste do peso dos dias.
+
+## Percurso completo (72 dias)
+Dias 1–72 publicados de uma vez em 01/01/2027, liberando por data (seg–sáb) até 10/03/2027. Mapa completo em `dados.json`; fonte única em `ferramentas/questoes.json` (1.420 questões); montar com `ferramentas/montar-percurso.py`, regenerar com `ferramentas/gerar.py`, conferir com `ferramentas/verificar.py`.

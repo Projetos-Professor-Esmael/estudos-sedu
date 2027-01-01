@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-29",
+  "atualizadoEm": "2027-01-01",
   "dias": [
     {
       "data": "2026-12-17",
@@ -88,6 +88,494 @@
       "pasta": "dia-11",
       "questoes": 20,
       "tema": "Equações e inequações do 1º grau"
+    },
+    {
+      "data": "2026-12-30",
+      "dia": 12,
+      "disciplina": "Matemática",
+      "pasta": "dia-12",
+      "questoes": 20,
+      "tema": "Função do 1º grau — gráfico, raiz e coeficiente angular"
+    },
+    {
+      "data": "2026-12-31",
+      "dia": 13,
+      "disciplina": "Psicologia da Aprendizagem",
+      "pasta": "dia-13",
+      "questoes": 20,
+      "tema": "Psicologia da Aprendizagem — teorias clássicas e implicações em sala"
+    },
+    {
+      "data": "2027-01-01",
+      "dia": 14,
+      "disciplina": "Matemática",
+      "pasta": "dia-14",
+      "questoes": 20,
+      "tema": "Função do 2º grau — vértice, raízes e discriminante"
+    },
+    {
+      "data": "2027-01-02",
+      "dia": 15,
+      "disciplina": "Português",
+      "pasta": "dia-15",
+      "questoes": 20,
+      "tema": "Sintaxe e pontuação padrão FCC"
+    },
+    {
+      "data": "2027-01-04",
+      "dia": 16,
+      "disciplina": "Matemática",
+      "pasta": "dia-16",
+      "questoes": 20,
+      "tema": "Progressões aritmética e geométrica (PA e PG)"
+    },
+    {
+      "data": "2027-01-05",
+      "dia": 17,
+      "disciplina": "Matemática",
+      "pasta": "dia-17",
+      "questoes": 20,
+      "tema": "Função exponencial e logaritmo"
+    },
+    {
+      "data": "2027-01-06",
+      "dia": 18,
+      "disciplina": "Legislação",
+      "pasta": "dia-18",
+      "questoes": 20,
+      "tema": "ECA — direitos, escola e proteção integral"
+    },
+    {
+      "data": "2027-01-07",
+      "dia": 19,
+      "disciplina": "Matemática",
+      "pasta": "dia-19",
+      "questoes": 20,
+      "tema": "Geometria plana — Tales, semelhança e Pitágoras"
+    },
+    {
+      "data": "2027-01-08",
+      "dia": 20,
+      "disciplina": "Simulado",
+      "pasta": "dia-20",
+      "questoes": 20,
+      "tema": "Simulado 2 — 20 questões mistas"
+    },
+    {
+      "data": "2027-01-09",
+      "dia": 21,
+      "disciplina": "Matemática",
+      "pasta": "dia-21",
+      "questoes": 20,
+      "tema": "Áreas e perímetros"
+    },
+    {
+      "data": "2027-01-11",
+      "dia": 22,
+      "disciplina": "Legislação",
+      "pasta": "dia-22",
+      "questoes": 20,
+      "tema": "Constituição Federal arts. 205–214 — educação"
+    },
+    {
+      "data": "2027-01-12",
+      "dia": 23,
+      "disciplina": "Matemática",
+      "pasta": "dia-23",
+      "questoes": 20,
+      "tema": "Trigonometria no triângulo — lei dos senos e cossenos"
+    },
+    {
+      "data": "2027-01-13",
+      "dia": 24,
+      "disciplina": "Pedagógicos",
+      "pasta": "dia-24",
+      "questoes": 20,
+      "tema": "Correntes do pensamento pedagógico brasileiro"
+    },
+    {
+      "data": "2027-01-14",
+      "dia": 25,
+      "disciplina": "Matemática",
+      "pasta": "dia-25",
+      "questoes": 20,
+      "tema": "Funções trigonométricas — seno, cosseno e tangente"
+    },
+    {
+      "data": "2027-01-15",
+      "dia": 26,
+      "disciplina": "Simulado",
+      "pasta": "dia-26",
+      "questoes": 20,
+      "tema": "Simulado 3 — 20 questões mistas"
+    },
+    {
+      "data": "2027-01-16",
+      "dia": 27,
+      "disciplina": "Português",
+      "pasta": "dia-27",
+      "questoes": 20,
+      "tema": "Concordância e regência nominal e verbal"
+    },
+    {
+      "data": "2027-01-18",
+      "dia": 28,
+      "disciplina": "Matemática",
+      "pasta": "dia-28",
+      "questoes": 20,
+      "tema": "Matemática financeira — juros, descontos e acréscimos"
+    },
+    {
+      "data": "2027-01-19",
+      "dia": 29,
+      "disciplina": "Legislação",
+      "pasta": "dia-29",
+      "questoes": 20,
+      "tema": "LDB aprofundamento e reforma do Ensino Médio"
+    },
+    {
+      "data": "2027-01-20",
+      "dia": 30,
+      "disciplina": "Matemática",
+      "pasta": "dia-30",
+      "questoes": 20,
+      "tema": "Sistemas de equações — matriz e gráfico"
+    },
+    {
+      "data": "2027-01-21",
+      "dia": 31,
+      "disciplina": "Matemática",
+      "pasta": "dia-31",
+      "questoes": 20,
+      "tema": "Polinômios e equações polinomiais"
+    },
+    {
+      "data": "2027-01-22",
+      "dia": 32,
+      "disciplina": "Simulado",
+      "pasta": "dia-32",
+      "questoes": 20,
+      "tema": "Simulado 4 — 20 questões mistas"
+    },
+    {
+      "data": "2027-01-23",
+      "dia": 33,
+      "disciplina": "Português",
+      "pasta": "dia-33",
+      "questoes": 20,
+      "tema": "Verbos, vozes, pronomes e colocação"
+    },
+    {
+      "data": "2027-01-25",
+      "dia": 34,
+      "disciplina": "Matemática",
+      "pasta": "dia-34",
+      "questoes": 20,
+      "tema": "Contagem — permutações, arranjos e combinações"
+    },
+    {
+      "data": "2027-01-26",
+      "dia": 35,
+      "disciplina": "Legislação",
+      "pasta": "dia-35",
+      "questoes": 20,
+      "tema": "Plano Estadual, Estatuto e Carreira do Magistério ES"
+    },
+    {
+      "data": "2027-01-27",
+      "dia": 36,
+      "disciplina": "Matemática",
+      "pasta": "dia-36",
+      "questoes": 20,
+      "tema": "Probabilidade — simples, condicional, união e intersecção"
+    },
+    {
+      "data": "2027-01-28",
+      "dia": 37,
+      "disciplina": "Matemática",
+      "pasta": "dia-37",
+      "questoes": 20,
+      "tema": "Estatística — tendência, dispersão e gráficos"
+    },
+    {
+      "data": "2027-01-29",
+      "dia": 38,
+      "disciplina": "Simulado",
+      "pasta": "dia-38",
+      "questoes": 20,
+      "tema": "Simulado 5 — 20 questões mistas"
+    },
+    {
+      "data": "2027-01-30",
+      "dia": 39,
+      "disciplina": "Português",
+      "pasta": "dia-39",
+      "questoes": 20,
+      "tema": "Ortografia, acentuação, coesão e coerência"
+    },
+    {
+      "data": "2027-02-01",
+      "dia": 40,
+      "disciplina": "Matemática",
+      "pasta": "dia-40",
+      "questoes": 20,
+      "tema": "Geometria espacial — volumes, áreas e planificação"
+    },
+    {
+      "data": "2027-02-02",
+      "dia": 41,
+      "disciplina": "Legislação",
+      "pasta": "dia-41",
+      "questoes": 20,
+      "tema": "Educação especial inclusiva, AEE e LBI"
+    },
+    {
+      "data": "2027-02-03",
+      "dia": 42,
+      "disciplina": "Matemática",
+      "pasta": "dia-42",
+      "questoes": 20,
+      "tema": "Geometria analítica — ponto, reta e distâncias"
+    },
+    {
+      "data": "2027-02-04",
+      "dia": 43,
+      "disciplina": "Matemática",
+      "pasta": "dia-43",
+      "questoes": 20,
+      "tema": "Circunferência e lugares geométricos"
+    },
+    {
+      "data": "2027-02-05",
+      "dia": 44,
+      "disciplina": "Simulado",
+      "pasta": "dia-44",
+      "questoes": 20,
+      "tema": "Simulado 6 — 20 questões mistas"
+    },
+    {
+      "data": "2027-02-06",
+      "dia": 45,
+      "disciplina": "Psicologia da Aprendizagem",
+      "pasta": "dia-45",
+      "questoes": 20,
+      "tema": "Desenvolvimento cognitivo e afetivo"
+    },
+    {
+      "data": "2027-02-08",
+      "dia": 46,
+      "disciplina": "Matemática",
+      "pasta": "dia-46",
+      "questoes": 20,
+      "tema": "Medidas, conversões e escalas"
+    },
+    {
+      "data": "2027-02-09",
+      "dia": 47,
+      "disciplina": "Legislação",
+      "pasta": "dia-47",
+      "questoes": 20,
+      "tema": "DCN, EJA e educação profissional e tecnológica"
+    },
+    {
+      "data": "2027-02-10",
+      "dia": 48,
+      "disciplina": "Pedagógicos",
+      "pasta": "dia-48",
+      "questoes": 20,
+      "tema": "Didática — planejamento, estratégias e avaliação"
+    },
+    {
+      "data": "2027-02-11",
+      "dia": 49,
+      "disciplina": "Matemática",
+      "pasta": "dia-49",
+      "questoes": 20,
+      "tema": "Proporcionalidade — regra de três, gráficos e tabelas"
+    },
+    {
+      "data": "2027-02-12",
+      "dia": 50,
+      "disciplina": "Simulado",
+      "pasta": "dia-50",
+      "questoes": 20,
+      "tema": "Simulado 7 — 20 questões mistas"
+    },
+    {
+      "data": "2027-02-13",
+      "dia": 51,
+      "disciplina": "Português",
+      "pasta": "dia-51",
+      "questoes": 20,
+      "tema": "Gêneros textuais, fato e opinião, implícitos"
+    },
+    {
+      "data": "2027-02-15",
+      "dia": 52,
+      "disciplina": "Tecnologia",
+      "pasta": "dia-52",
+      "questoes": 20,
+      "tema": "Segurança da informação, backup e internet"
+    },
+    {
+      "data": "2027-02-16",
+      "dia": 53,
+      "disciplina": "Legislação",
+      "pasta": "dia-53",
+      "questoes": 20,
+      "tema": "BNCC, EJA e convenções contra discriminação racial"
+    },
+    {
+      "data": "2027-02-17",
+      "dia": 54,
+      "disciplina": "Pedagógicos",
+      "pasta": "dia-54",
+      "questoes": 20,
+      "tema": "Currículo, interdisciplinaridade e socioemocional"
+    },
+    {
+      "data": "2027-02-18",
+      "dia": 55,
+      "disciplina": "Matemática",
+      "pasta": "dia-55",
+      "questoes": 20,
+      "tema": "História e metodologias do ensino de Matemática"
+    },
+    {
+      "data": "2027-02-19",
+      "dia": 56,
+      "disciplina": "Simulado",
+      "pasta": "dia-56",
+      "questoes": 20,
+      "tema": "Simulado 8 — 20 questões mistas"
+    },
+    {
+      "data": "2027-02-20",
+      "dia": 57,
+      "disciplina": "Português",
+      "pasta": "dia-57",
+      "questoes": 20,
+      "tema": "Redação, frases corretas e adequação ao gênero"
+    },
+    {
+      "data": "2027-02-22",
+      "dia": 58,
+      "disciplina": "Tecnologia",
+      "pasta": "dia-58",
+      "questoes": 20,
+      "tema": "Google, Windows, arquivos e apresentações"
+    },
+    {
+      "data": "2027-02-23",
+      "dia": 59,
+      "disciplina": "Pedagógicos",
+      "pasta": "dia-59",
+      "questoes": 20,
+      "tema": "Avaliações nacionais, inclusão e protagonismo"
+    },
+    {
+      "data": "2027-02-24",
+      "dia": 60,
+      "disciplina": "Matemática",
+      "pasta": "dia-60",
+      "questoes": 20,
+      "tema": "Funções — domínio, imagem, crescimento e decrescimento"
+    },
+    {
+      "data": "2027-02-25",
+      "dia": 61,
+      "disciplina": "Psicologia da Aprendizagem",
+      "pasta": "dia-61",
+      "questoes": 20,
+      "tema": "Abordagens do desenvolvimento e da aprendizagem"
+    },
+    {
+      "data": "2027-02-26",
+      "dia": 62,
+      "disciplina": "Simulado",
+      "pasta": "dia-62",
+      "questoes": 20,
+      "tema": "Simulado 9 — 20 questões mistas"
+    },
+    {
+      "data": "2027-02-27",
+      "dia": 63,
+      "disciplina": "Legislação",
+      "pasta": "dia-63",
+      "questoes": 20,
+      "tema": "Revisão integrada de legislação em casos"
+    },
+    {
+      "data": "2027-03-01",
+      "dia": 64,
+      "disciplina": "Matemática",
+      "pasta": "dia-64",
+      "questoes": 20,
+      "tema": "Revisão de geometria, trigonometria e analítica"
+    },
+    {
+      "data": "2027-03-02",
+      "dia": 65,
+      "disciplina": "Português",
+      "pasta": "dia-65",
+      "questoes": 20,
+      "tema": "Revisão integrada — interpretação e gramática"
+    },
+    {
+      "data": "2027-03-03",
+      "dia": 66,
+      "disciplina": "Pedagógicos",
+      "pasta": "dia-66",
+      "questoes": 20,
+      "tema": "Revisão em casos — pedagogia e psicologia"
+    },
+    {
+      "data": "2027-03-04",
+      "dia": 67,
+      "disciplina": "Matemática",
+      "pasta": "dia-67",
+      "questoes": 20,
+      "tema": "Revisão — contagem, probabilidade, estatística e financeira"
+    },
+    {
+      "data": "2027-03-05",
+      "dia": 68,
+      "disciplina": "Simulado",
+      "pasta": "dia-68",
+      "questoes": 20,
+      "tema": "Simulado 10 — 20 questões mistas"
+    },
+    {
+      "data": "2027-03-06",
+      "dia": 69,
+      "disciplina": "Pedagógicos",
+      "pasta": "dia-69",
+      "questoes": 20,
+      "tema": "Estudo de caso discursivo — estrutura em 15 linhas"
+    },
+    {
+      "data": "2027-03-08",
+      "dia": 70,
+      "disciplina": "Matemática",
+      "pasta": "dia-70",
+      "questoes": 20,
+      "tema": "Revisão final — erros típicos de números e funções"
+    },
+    {
+      "data": "2027-03-09",
+      "dia": 71,
+      "disciplina": "Simulado",
+      "pasta": "dia-71",
+      "questoes": 20,
+      "tema": "Simulado 11 — 20 questões mistas"
+    },
+    {
+      "data": "2027-03-10",
+      "dia": 72,
+      "disciplina": "Simulado",
+      "pasta": "dia-72",
+      "questoes": 20,
+      "tema": "Simulado final — 20 questões mistas"
     }
   ],
   "ferramentas": [
@@ -142,5 +630,9 @@
     }
   ],
   "subtitulo": "Professor B · 1 hora de qualidade por dia, questões primeiro",
-  "titulo": "Concurso SEDU-ES — Matemática"
+  "titulo": "Concurso SEDU-ES — Matemática",
+  "percurso": {
+    "totalDias": 72,
+    "descricao": "Percurso completo pelo edital SEGER/SEDU 01/2024 (Anexo II): dias liberados por data, seg–sáb; banco e flashcards são treino livre."
+  }
 }
