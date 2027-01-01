@@ -6,9 +6,9 @@
 <meta name="description" content="Sessão guiada SEDU-ES: revisão, Pomodoro, questões, gabarito e conclusão num fluxo só, com progresso salvo neste aparelho.">
 <meta name="theme-color" content="#0b7a43">
 <title>Sessão guiada — SEDU-ES Matemática</title>
-<script src="assets/tema.js?v=20261230-recompensa58"></script><link rel="stylesheet" href="assets/educa.css?v=20261230-recompensa58">
-<script src="assets/sedu-core.js?v=20261230-recompensa58"></script>
-<script src="assets/pomodoro-global.js?v=20261230-recompensa58"></script>
+<script src="assets/tema.js?v=20270101-percurso72"></script><link rel="stylesheet" href="assets/educa.css?v=20270101-percurso72">
+<script src="assets/sedu-core.js?v=20270101-percurso72"></script>
+<script src="assets/pomodoro-global.js?v=20270101-percurso72"></script>
 <style>
 main{max-width:880px;margin:auto;padding:20px 16px 56px}
 .hero-s{background:linear-gradient(135deg,#064e2a,#0b7a43 55%,#12a15c);color:#fff;border-radius:24px;
@@ -130,7 +130,7 @@ html[data-tema="escuro"] .aviso{background:#2a230d;color:#f0d98a;border-color:#5
 </main>
 
 <button class="btn-imprimir" onclick="window.print()">🖨️ Imprimir</button>
-<script src="assets/educa.js?v=20261230-recompensa58" data-base="" defer></script>
+<script src="assets/educa.js?v=20270101-percurso72" data-base="" defer></script>
 <script>
 (function(){
   "use strict";
@@ -139,7 +139,7 @@ html[data-tema="escuro"] .aviso{background:#2a230d;color:#f0d98a;border-color:#5
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
   function diaInfo(n){return dados?dados.dias.filter(function(d){return d.dia===n})[0]:null}
   function proximoDia(){if(!dados)return 1;var f=SEDU.diasConcluidos();
-    var p=dados.dias.filter(function(d){return !f[d.dia]})[0];
+    var hoje=new Date().toLocaleDateString('en-CA');var p=dados.dias.filter(function(d){return d.data<=hoje&&!f[d.dia]})[0];
     return p?p.dia:dados.dias[dados.dias.length-1].dia}
 
   /* ---------- cabeçalho e meta ---------- */
@@ -298,7 +298,7 @@ html[data-tema="escuro"] .aviso{background:#2a230d;color:#f0d98a;border-color:#5
   }).then(function(json){
     dados=json;
     $("dia").innerHTML=dados.dias.map(function(d){
-      return '<option value="'+d.dia+'">Dia '+d.dia+" — "+esc(d.tema)+"</option>"}).join("");
+      var hoje=new Date().toLocaleDateString('en-CA');return '<option value="'+d.dia+'"'+(d.data>hoje?' disabled':'')+'>Dia '+d.dia+" — "+esc(d.tema)+(d.data>hoje?' (libera '+d.data.split('-').reverse().join('/')+')':'')+"</option>"}).join("");
     var params=new URLSearchParams(location.search), pedido=+params.get("dia");
     if(pedido&&diaInfo(pedido)&&(!sessao||sessao.dia!==pedido))sessao=SEDU.novaSessao(pedido);
     if(!sessao)sessao=SEDU.novaSessao(proximoDia());
