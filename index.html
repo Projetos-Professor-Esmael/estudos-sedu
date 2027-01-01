@@ -6,8 +6,8 @@
 <meta name="description" content="Material de estudo para o concurso SEDU-ES Matemática: questões originais estilo FCC, planejador, painel, banco de questões, flashcards e Pomodoro.">
 <meta name="theme-color" content="#0b7a43">
 <title>SEDU-ES Matemática — seu estudo de hoje</title>
-<script src="assets/tema.js?v=20261230-recompensa58"></script><link rel="stylesheet" href="assets/educa.css?v=20261230-recompensa58">
-<script src="assets/sedu-core.js?v=20261230-recompensa58"></script>
+<script src="assets/tema.js?v=20270101-percurso72"></script><link rel="stylesheet" href="assets/educa.css?v=20270101-percurso72">
+<script src="assets/sedu-core.js?v=20270101-percurso72"></script>
 <style>
 .hero{background:linear-gradient(135deg,#064e2a,#0b7a43 55%,#12a15c);color:#fff;border-radius:0 0 32px 32px;
   padding:38px 20px 34px;position:relative;overflow:hidden}
@@ -128,7 +128,7 @@ p.secao-sub{color:var(--muted);margin:0 0 16px}
 </main>
 
 <button class="btn-imprimir" onclick="window.print()">🖨️ Imprimir</button>
-<script src="assets/educa.js?v=20261230-recompensa58" data-base="" defer></script>
+<script src="assets/educa.js?v=20270101-percurso72" data-base="" defer></script>
 <script>
 (function(){
   "use strict";
@@ -177,7 +177,7 @@ p.secao-sub{color:var(--muted);margin:0 0 16px}
 
   function proximo(){
     if(!dados)return;
-    var pendente=dados.dias.filter(function(d){return !feitos[d.dia]})[0]||dados.dias[dados.dias.length-1];
+    var hoje=new Date().toLocaleDateString("en-CA");var liberados=dados.dias.filter(function(d){return d.data<=hoje});var pendente=liberados.filter(function(d){return !feitos[d.dia]})[0]||liberados[liberados.length-1];
     var href=pendente.href||(pendente.pasta+"/questoes.html");
     document.getElementById("hoje-txt").innerHTML=
       "<strong>Dia "+pendente.dia+" — "+esc(pendente.tema)+"</strong> ("+esc(pendente.disciplina)+"). "+
@@ -206,7 +206,7 @@ p.secao-sub{color:var(--muted);margin:0 0 16px}
   }
 
   function renderDias(){
-    var ultimo=Math.max.apply(null,dados.dias.map(function(d){return d.dia}));
+    var hoje=new Date().toLocaleDateString("en-CA");var ultimo=Math.max.apply(null,dados.dias.filter(function(d){return d.data<=hoje}).map(function(d){return d.dia}));
     var lista=dados.dias.filter(function(d){
       var okDisc=filtro==="Todas"||d.disciplina===filtro;
       var okTermo=!termo||(d.tema+" "+d.disciplina+" dia "+d.dia).toLowerCase().indexOf(termo)>-1;
@@ -214,7 +214,8 @@ p.secao-sub{color:var(--muted);margin:0 0 16px}
     }).slice().reverse();
     document.getElementById("vazio").hidden=lista.length>0;
     document.getElementById("dias").innerHTML=lista.map(function(d){
-      var links=d.href
+      var futuro=d.data>hoje;
+      var links=futuro?'<span class="meta">🔒 Libera em '+fmtData(d.data)+' — percurso já pronto no site</span>':d.href
         ? '<a class="principal" href="'+esc(d.href)+'">Abrir simulado</a>'
         : '<a class="principal" href="'+d.pasta+'/questoes.html">Questões</a>'
           +'<a href="'+d.pasta+'/gabarito-comentado.html">Gabarito</a>'
@@ -224,7 +225,7 @@ p.secao-sub{color:var(--muted);margin:0 0 16px}
         +'<div class="topo"><span class="n" aria-hidden="true">'+(feitos[d.dia]?"✓":d.dia)+'</span>'
         +'<div><h3>Dia '+d.dia+" — "+esc(d.tema)+'</h3>'
         +'<span class="meta">'+esc(d.disciplina)+" · "+fmtData(d.data)+" · "+d.questoes+' questões</span></div>'
-        +(d.dia===ultimo?'<span class="selo">NOVO</span>':"")+'</div>'
+        +(d.dia===ultimo?'<span class="selo">NOVO</span>':futuro?'<span class="selo">🔒 '+fmtData(d.data)+'</span>':"")+'</div>'
         +'<div class="links">'+links+'</div>'
         +'<label class="feito-check"><input type="checkbox" data-dia="'+d.dia+'"'+(feitos[d.dia]?" checked":"")+'> Dia concluído</label>'
         +'</article>';
@@ -242,8 +243,7 @@ p.secao-sub{color:var(--muted);margin:0 0 16px}
     termo=e.target.value.trim().toLowerCase(); if(dados)renderDias();
   });
 
-  /* Fonte única: dados.json. A rotina das 6h30 só acrescenta o dia novo nele
-     e esta página reflete automaticamente. */
+  /* Fonte única: dados.json. Percurso completo já publicado: cada dia libera sozinho na sua data (seg–sáb), sem upload diário. */
   fetch("dados.json",{cache:"no-cache"}).then(function(r){
     if(!r.ok)throw new Error(r.status); return r.json();
   }).then(function(json){

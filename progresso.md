@@ -34,6 +34,9 @@ Painel para medir o aprendizado. Não é só simulado: são **4 medidas** que, j
 | 9 | 26/12/2026 | Matemática — expressões algébricas, fatoração e produtos notáveis | 20 |  |  |  |  |
 | 10 | 28/12/2026 | Legislação — Currículo do Espírito Santo e diretrizes estaduais | 20 |  |  |  |  |
 | 11 | 29/12/2026 | Matemática — equações e inequações do 1º grau | 20 |  |  |  |  |
+| 12 | 30/12/2026 | Matemática — função do 1º grau: gráfico, raiz e coeficiente angular | 20 |  |  |  |  |
+| 13 | 31/12/2026 | Psicologia da Aprendizagem — teorias clássicas e implicações em sala | 20 |  |  |  |  |
+| 14 | 01/01/2027 | Matemática — função do 2º grau: vértice, raízes e discriminante | 20 |  |  |  |  |
 
 *(Domingo é descanso. Continue acrescentando linhas — uma por dia de estudo.)*
 
@@ -86,6 +89,7 @@ Estrutura do edital de 2024 (FCC). Preencha com o resultado de cada simulado com
 | 28/12/2026 | Currículo do Espírito Santo e diretrizes estaduais |  | 04/01/2027 |  |  |
 | 22/12/2026 | Conjuntos, intervalos, pertinência e inclusão (Dia 5) |  | 29/12/2026 |  |  |
 | 29/12/2026 | Equações e inequações do 1º grau |  | 05/01/2027 |  |  |
+| 30/12/2026 | Função do 1º grau — gráfico, raiz e coeficiente angular |  | 06/01/2027 |  |  |
 |  |  |  |  |  |  |
 |  |  |  |  |  |  |
 
